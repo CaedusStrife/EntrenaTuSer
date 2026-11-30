@@ -1,5 +1,6 @@
-// Modo local: API siempre en localhost:5143
-window.API_BASE_URL = window.API_BASE_URL || 'https://api-entrenatuse-bge9a6g4cyatcpf4.westus3-01.azurewebsites.net';
+// Auto-detect environment: localhost -> local API, production -> Azure API
+const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+window.API_BASE_URL = window.API_BASE_URL || (isLocal ? 'http://localhost:5143' : 'https://api-entrenatuse-bge9a6g4cyatcpf4.westus3-01.azurewebsites.net');
 
 window.apiFetch = function (url, options = {}) {
   let user = null;
@@ -14,4 +15,4 @@ window.apiFetch = function (url, options = {}) {
   return fetch(url, { ...options, headers });
 };
 
-console.log('API_BASE_URL:', window.API_BASE_URL);
+console.log('API_BASE_URL:', window.API_BASE_URL, '(local:', isLocal + ')');
