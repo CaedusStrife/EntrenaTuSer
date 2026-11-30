@@ -212,6 +212,9 @@ function renderExercises(exercises, routineExerciseIds = null, routineExercises 
           <div class="exercise-card-meta">
             <span><i data-lucide="clock" aria-hidden="true"></i> ${Math.ceil(exercise.durationSeconds / 60)} min</span>
             ${exercise.points ? `<span><i data-lucide="star" aria-hidden="true"></i> ${exercise.points} pts</span>` : ''}
+            <button type="button" class="exercise-card-info" aria-label="Ver detalles del ejercicio" style="margin-left: auto; padding: 4px; background: none; border: none; color: var(--ink-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+              <i data-lucide="info" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+            </button>
           </div>
         </article>
       `;
@@ -231,7 +234,22 @@ function renderExercises(exercises, routineExerciseIds = null, routineExercises 
   // Add click handlers for exercise cards
   listEl.querySelectorAll('.exercise-card').forEach((card) => {
     const exercise = exercisesToRender.find((item) => String(item.id) === card.dataset.exerciseId);
-    card.addEventListener('click', () => selectExercise(exercise, card));
+    
+    // Main card click - select exercise
+    card.addEventListener('click', (e) => {
+      // Don't trigger if clicking on the info button
+      if (e.target.closest('.exercise-card-info')) return;
+      selectExercise(exercise, card);
+    });
+    
+    // Info button click - open drawer
+    const infoBtn = card.querySelector('.exercise-card-info');
+    if (infoBtn) {
+      infoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openExerciseDetailsDrawer(exercise);
+      });
+    }
   });
 
   // Add click handlers for category headers (collapsible)
@@ -263,6 +281,13 @@ function initWorkoutButtons() {
       }
     });
     changeRoutineBtn.dataset.handlerAttached = 'true';
+  }
+  
+  // Initialize drawer backdrop click handler
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (backdrop && !backdrop.dataset.handlerAttached) {
+    backdrop.addEventListener('click', closeExerciseDetailsDrawer);
+    backdrop.dataset.handlerAttached = 'true';
   }
 }
 
@@ -299,19 +324,6 @@ function selectExercise(exercise, selectedCard) {
   const exerciseIndex = window.trainingExercises.findIndex((item) => item.id === exercise.id);
   window.trainingExerciseIndex = exerciseIndex >= 0 ? exerciseIndex : 0;
 
-  // New Hoja de Identidad state management - use .active class for workout-state
-  const selectionState = document.getElementById('exercise-selection-state');
-  const activeState = document.getElementById('exercise-active-state');
-  
-  if (selectionState) {
-    selectionState.classList.remove('active');
-    selectionState.classList.add('hidden');
-  }
-  if (activeState) {
-    activeState.classList.remove('hidden');
-    activeState.classList.add('active');
-  }
-
   // Update selected card
   document.querySelectorAll('.exercise-card').forEach((card) => card.classList.remove('selected'));
   selectedCard.classList.add('selected');
@@ -322,9 +334,15 @@ function selectExercise(exercise, selectedCard) {
   if (videoTitle) videoTitle.textContent = `Video: ${exercise.name}`;
   if (videoDesc) videoDesc.textContent = `${exercise.description}. Observa la postura y repite el ejercicio con movimientos controlados.`;
 
-  // Show video panel
+  // Show video panel, hide placeholder
   const panel = document.getElementById('selected-exercise-panel');
-  if (panel) panel.classList.remove('hidden');
+  const placeholder = document.getElementById('video-placeholder');
+  const controls = document.getElementById('training-controls');
+  
+  if (panel) panel.style.display = 'flex';
+  if (placeholder) placeholder.style.display = 'none';
+  if (controls) controls.style.display = 'block';
+  
   exerciseVideo.loop = true;
 
   // Preferir el video de YouTube del ejercicio si existe; si no, usar video_url de la API
@@ -390,26 +408,17 @@ function closeSelectedExercise() {
   }
   exerciseVideo.classList.remove('hidden');
   
-  // Hide active state, show selection state - use .active class for workout-state
-  const activeState = document.getElementById('exercise-active-state');
-  const selectionState = document.getElementById('exercise-selection-state');
+  // Hide video panel and controls, show placeholder
   const panel = document.getElementById('selected-exercise-panel');
+  const placeholder = document.getElementById('video-placeholder');
+  const controls = document.getElementById('training-controls');
   
-  if (panel) panel.classList.add('hidden');
-  if (activeState) {
-    activeState.classList.remove('active');
-    activeState.classList.add('hidden');
-  }
-  if (selectionState) {
-    selectionState.classList.remove('hidden');
-    selectionState.classList.add('active');
-  }
+  if (panel) panel.style.display = 'none';
+  if (placeholder) placeholder.style.display = 'flex';
+  if (controls) controls.style.display = 'none';
   
   document.querySelectorAll('.exercise-card').forEach((card) => card.classList.remove('selected'));
   window.selectedExercise = null;
-  
-  const controls = document.getElementById('training-controls');
-  if (controls) controls.classList.add('hidden');
   
   // Hide rest overlay
   const restOverlay = document.getElementById('training-rest-overlay');
@@ -689,6 +698,71 @@ window.selectNextExercise = selectNextExercise;
 window.toggleTrainingTimer = toggleTrainingTimer;
 window.finishTraining = finishTraining;
 window.closeSelectedExercise = closeSelectedExercise;
+
+// Drawer functions
+function openExerciseDetailsDrawer(exercise) {
+  const drawer = document.getElementById('exercise-details-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (!drawer) return;
+
+  // Populate drawer content
+  const musclesEl = document.getElementById('exercise-muscles-list');
+  const descEl = document.getElementById('exercise-desc-text');
+  const tipsEl = document.getElementById('exercise-tips-list');
+  const youtubeAlt = document.getElementById('exercise-youtube-alt');
+
+  if (musclesEl) musclesEl.textContent = exercise.muscles || 'No especificado';
+  if (descEl) descEl.textContent = exercise.description || 'Sin descripción';
+  if (tipsEl && exercise.tips && Array.isArray(exercise.tips)) {
+    tipsEl.innerHTML = exercise.tips.map(tip => `<li>${escapeExerciseText(tip)}</li>`).join('');
+  } else if (tipsEl) {
+    tipsEl.innerHTML = '<li>Sin consejos disponibles</li>';
+  }
+
+  // Handle YouTube alt video
+  const youtubeId = window.EXERCISE_YOUTUBE_VIDEOS?.[exercise.id];
+  if (youtubeId && youtubeAlt && window.YT?.Player) {
+    youtubeAlt.style.display = 'block';
+    new YT.Player(youtubeAlt, {
+      videoId: youtubeId,
+      playerVars: { rel: 0, modestbranding: 1 },
+      width: '100%',
+      height: '100%'
+    });
+  } else if (youtubeAlt) {
+    youtubeAlt.style.display = 'none';
+  }
+
+  drawer.classList.remove('hidden');
+  // Force reflow for animation
+  drawer.offsetHeight;
+  drawer.style.transform = 'translateX(0)';
+  if (backdrop) {
+    backdrop.classList.remove('hidden');
+    backdrop.offsetHeight;
+    backdrop.style.opacity = '1';
+  }
+  document.body.style.overflow = 'hidden';
+}
+
+function closeExerciseDetailsDrawer() {
+  const drawer = document.getElementById('exercise-details-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (!drawer) return;
+
+  drawer.style.transform = 'translateX(100%)';
+  if (backdrop) backdrop.style.opacity = '0';
+  
+  setTimeout(() => {
+    drawer.classList.add('hidden');
+    if (backdrop) backdrop.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 300);
+}
+
+// Expose globally
+window.openExerciseDetailsDrawer = openExerciseDetailsDrawer;
+window.closeExerciseDetailsDrawer = closeExerciseDetailsDrawer;
 
 // Load exercises when DOM is ready
 async function loadExercises() {

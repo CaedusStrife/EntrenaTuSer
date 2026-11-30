@@ -591,96 +591,116 @@
         </header>
 
         <div class="workout-layout" style="display: flex; flex-direction: column; gap: var(--space-lg); flex: 1; min-height: 0;">
-          <!-- Exercise Selection (State A) -->
-          <section id="exercise-selection-state" class="workout-state" aria-label="Selección de ejercicios">
-            <div class="exercise-categories" id="exercise-list" role="list">
-              <!-- Populated by exercises.js -->
-            </div>
-            <div id="exercise-empty-state" class="empty-state-center exercises-empty hidden" role="status">
-              <div class="ebru-drops" aria-hidden="true">
-                <span class="ebru-drop drop-1"></span>
-                <span class="ebru-drop drop-2"></span>
-                <span class="ebru-drop drop-3"></span>
-              </div>
-              <div class="ebru-comb trail-1" aria-hidden="true"></div>
-              <div class="ebru-comb trail-2" aria-hidden="true"></div>
-              <div class="empty-state-icon"><i data-lucide="search" aria-hidden="true"></i></div>
-              <h3 class="empty-state-title">Explora nuestra biblioteca</h3>
-              <p class="empty-state-text">Más de 100 ejercicios guiados te esperan. Filtra por grupo muscular, equipo o nivel.</p>
-              <div class="empty-state-cta">
-                <button type="button" class="btn btn-primary" onclick="document.getElementById('exercise-search-input').focus()">
-                  <i data-lucide="filter" aria-hidden="true"></i> Filtrar ejercicios
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Exercise Active (State B) - Hidden by default -->
-          <section id="exercise-active-state" class="workout-state hidden" aria-label="Ejercicio en curso">
-            <div class="video-panel" id="selected-exercise-panel">
-              <div class="video-header">
-                <h2 id="selected-exercise-title" class="video-title">Video demostrativo</h2>
-                <div style="display: flex; align-items: center; gap: var(--space-sm);">
-                  <span class="video-badge">GUÍA</span>
-                  <button type="button" class="video-close" onclick="closeSelectedExercise()" aria-label="Cerrar video de ejercicio"><i data-lucide="x" aria-hidden="true"></i></button>
+          <!-- Split layout: Exercise List (left) + Video & Controls (right) -->
+          <div class="workout-split" style="display: flex; flex: 1; min-height: 0; gap: var(--space-lg);">
+            
+            <!-- LEFT: Exercise Selection / List -->
+            <aside id="exercise-list-panel" class="exercise-list-panel" aria-label="Lista de ejercicios" style="flex: 0 0 380px; display: flex; flex-direction: column; min-width: 0;">
+              <header class="exercise-list-header" style="padding: var(--space-md); background: var(--water); border-radius: var(--radius-md); border: 1px solid var(--fiber); flex-shrink: 0;">
+                <h2 class="exercise-list-title" style="font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600;">Ejercicios</h2>
+                <p id="exercise-count" class="exercise-count" style="font-size: var(--text-sm); color: var(--ink-muted); margin-top: var(--space-xs);">Cargando...</p>
+              </header>
+              
+              <div class="exercise-categories-wrapper" id="exercise-categories-wrapper" style="flex: 1; overflow-y: auto; min-height: 0;">
+                <div class="exercise-categories" id="exercise-list" role="list">
+                  <!-- Populated by exercises.js -->
+                </div>
+                <div id="exercise-empty-state" class="empty-state-center exercises-empty hidden" role="status" style="padding: var(--space-xl);">
+                  <div class="ebru-drops" aria-hidden="true">
+                    <span class="ebru-drop drop-1"></span>
+                    <span class="ebru-drop drop-2"></span>
+                    <span class="ebru-drop drop-3"></span>
+                  </div>
+                  <div class="ebru-comb trail-1" aria-hidden="true"></div>
+                  <div class="ebru-comb trail-2" aria-hidden="true"></div>
+                  <div class="empty-state-icon"><i data-lucide="search" aria-hidden="true"></i></div>
+                  <h3 class="empty-state-title">Explora nuestra biblioteca</h3>
+                  <p class="empty-state-text">Más de 100 ejercicios guiados te esperan. Filtra por grupo muscular, equipo o nivel.</p>
+                  <div class="empty-state-cta">
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('exercise-search-input')?.focus()">
+                      <i data-lucide="filter" aria-hidden="true"></i> Filtrar ejercicios
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div class="video-wrapper">
-                <video id="exercise-video" class="printed-video" controls loop playsinline preload="metadata" poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCI+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNlOGY0ZjgiLz4NCiAgPGNpcmNsZSBjeD0iMzIwIiBjeT0iMTgwIiByPSI2MCIgZmlsbD0iI2ZmNmIzNSIgb3BhY2l0eT0iMC4yIi8+DQogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDE1MCAzMDAsMjEwIDM2MCwxODAiIGZpbGw9IiNmZjZiMzUiLz4NCiAgPHRleHQgeD0iMzIwIiB5PSIyNzAiIGZvbnQtZmFtaWx5PSJETSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmaWxsPSIjNmI2NzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WaWRlbyBkZSBlbnRyZW5hbWllbnRvPC90ZXh0Pg0KPC9zdmc+" aria-label="Video del ejercicio"></video>
-                <div id="exercise-youtube-wrapper" class="printed-video" style="display:none; width:100%; height:100%;">
-                  <div id="exercise-youtube-player" title="Video demostrativo del ejercicio" aria-label="Video alternativo en YouTube"></div>
-                </div>
-              </div>
-              <p id="selected-exercise-description" class="video-caption"></p>
-            </div>
+            </aside>
 
-            <section id="training-controls" class="training-controls" aria-live="polite" aria-label="Controles de entrenamiento">
-              <div class="training-status">
-                <span id="training-progress-label" class="training-label">Ejercicio 1 de 1</span>
-                <strong id="training-timer" class="training-timer">00:00</strong>
-                <span id="training-phase" class="training-phase">Listo para comenzar</span>
+            <!-- RIGHT: Video Panel + Training Controls -->
+            <section id="exercise-active-panel" class="exercise-active-panel" aria-label="Ejercicio en curso" style="flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0;">
+              <div class="video-panel" id="selected-exercise-panel" style="flex: 0 0 auto; display: none; flex-direction: column;">
+                <div class="video-header">
+                  <h2 id="selected-exercise-title" class="video-title">Video demostrativo</h2>
+                  <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span class="video-badge">GUÍA</span>
+                    <button type="button" class="video-close" onclick="closeSelectedExercise()" aria-label="Cerrar video de ejercicio"><i data-lucide="x" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+                <div class="video-wrapper" style="flex: 1; position: relative; background: #1a1a1a; aspect-ratio: 16/9; border-radius: 0 0 var(--radius-md) var(--radius-md);">
+                  <video id="exercise-video" class="printed-video" controls loop playsinline preload="metadata" poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCI+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNlOGY0ZjgiLz4NCiAgPGNpcmNsZSBjeD0iMzIwIiBjeT0iMTgwIiByPSI2MCIgZmlsbD0iI2ZmNmIzNSIgb3BhY2l0eT0iMC4yIi8+DQogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDE1MCAzMDAsMjEwIDM2MCwxODAiIGZpbGw9IiNmZjZiMzUiLz4NCiAgPHRleHQgeD0iMzIwIiB5PSIyNzAiIGZvbnQtZmFtaWx5PSJETSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmaWxsPSIjNmI2NzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WaWRlbyBkZSBlbnRyZW5hbWllbnRvPC90ZXh0Pg0KPC9zdmc+" aria-label="Video del ejercicio"></video>
+                  <div id="exercise-youtube-wrapper" class="printed-video" style="display:none; width:100%; height:100%;">
+                    <div id="exercise-youtube-player" title="Video demostrativo del ejercicio" aria-label="Video alternativo en YouTube"></div>
+                  </div>
+                </div>
+                <p id="selected-exercise-description" class="video-caption" style="padding: var(--space-md) var(--space-lg); color: var(--ink-muted); font-size: var(--text-sm); line-height: 1.6;"></p>
               </div>
-              <div class="training-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del ejercicio">
-                <span id="training-progress-bar" class="training-progress-bar"></span>
+
+              <!-- Placeholder when no exercise selected -->
+              <div id="video-placeholder" class="video-placeholder" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper); border: 1px solid var(--fiber); border-radius: var(--radius-md); padding: var(--space-xl); text-align: center; color: var(--ink-muted);">
+                <i data-lucide="film" aria-hidden="true" style="width: 64px; height: 64px; margin-bottom: var(--space-md); opacity: 0.4;"></i>
+                <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-sm);">Selecciona un ejercicio</h3>
+                <p style="max-width: 320px; line-height: 1.6;">Elige un ejercicio de la lista para ver su video guía y empezar el entrenamiento.</p>
               </div>
-              <div class="rest-config">
-                <label for="training-rest">Descanso entre ejercicios</label>
-                <select id="training-rest" class="form-select" style="width: auto;">
-                  <option value="0">Sin descanso</option>
-                  <option value="15">15 segundos</option>
-                  <option value="30" selected>30 segundos</option>
-                  <option value="60">60 segundos</option>
-                </select>
-                <button id="training-rest-skip" type="button" class="btn btn-secondary btn-sm hidden" onclick="skipTrainingRest()">Saltar descanso</button>
-              </div>
-              <div class="control-actions">
-                <button id="training-previous" type="button" class="btn btn-secondary control-btn" onclick="selectPreviousExercise()" aria-label="Ejercicio anterior"><i data-lucide="chevron-left" aria-hidden="true"></i> Anterior</button>
-                <button id="training-pause" type="button" class="btn btn-secondary control-btn" onclick="toggleTrainingTimer()" aria-label="Pausar/Reanudar"><i data-lucide="pause" aria-hidden="true"></i> Pausar</button>
-                <button id="training-next" type="button" class="btn btn-secondary control-btn" onclick="selectNextExercise()" aria-label="Siguiente ejercicio">Siguiente <i data-lucide="chevron-right" aria-hidden="true"></i></button>
-                <button type="button" class="btn control-btn finish" onclick="finishTraining()" aria-label="Finalizar entrenamiento"><i data-lucide="flag" aria-hidden="true"></i> Finalizar</button>
-              </div>
+
+              <!-- Training Controls (below video) -->
+              <section id="training-controls" class="training-controls" aria-live="polite" aria-label="Controles de entrenamiento" style="flex: 0 0 auto; margin-top: var(--space-lg); display: none;">
+                <div class="training-status" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); flex-wrap: wrap; gap: var(--space-sm);">
+                  <span id="training-progress-label" class="training-label" style="font-size: var(--text-sm); color: var(--ink-muted); font-weight: 600;">Ejercicio 1 de 1</span>
+                  <strong id="training-timer" class="training-timer" style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; color: var(--pigment-sage);">00:00</strong>
+                  <span id="training-phase" class="training-phase" style="font-size: var(--text-sm); color: var(--ink-muted);">Listo para comenzar</span>
+                </div>
+                <div class="training-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del ejercicio" style="height: 6px; background: var(--water); border-radius: var(--radius-full); overflow: hidden; margin-bottom: var(--space-lg);">
+                  <span id="training-progress-bar" class="training-progress-bar" style="height: 100%; background: linear-gradient(90deg, var(--pigment-sage), var(--pigment-sienna)); border-radius: var(--radius-full); transition: width var(--transition-base); width: 0%;"></span>
+                </div>
+                <div class="rest-config" style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); flex-wrap: wrap;">
+                  <label for="training-rest" style="font-size: var(--text-sm); font-weight: 600; color: var(--ink);">Descanso entre ejercicios</label>
+                  <select id="training-rest" class="form-select" style="width: auto; padding: 8px 12px; border: 1px solid var(--fiber); border-radius: var(--radius-sm); background: var(--paper); font-family: var(--font-body); font-size: var(--text-sm); color: var(--ink); cursor: pointer;">
+                    <option value="0">Sin descanso</option>
+                    <option value="15">15 segundos</option>
+                    <option value="30" selected>30 segundos</option>
+                    <option value="60">60 segundos</option>
+                  </select>
+                  <button id="training-rest-skip" type="button" class="btn btn-secondary btn-sm hidden" onclick="skipTrainingRest()" style="padding: 8px 16px;">Saltar descanso</button>
+                </div>
+                <div class="control-actions" style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                  <button id="training-previous" type="button" class="btn btn-secondary control-btn" onclick="selectPreviousExercise()" aria-label="Ejercicio anterior" style="flex: 1; min-width: 100px; padding: 12px 16px; font-size: var(--text-sm);"><i data-lucide="chevron-left" aria-hidden="true"></i> Anterior</button>
+                  <button id="training-pause" type="button" class="btn btn-secondary control-btn" onclick="toggleTrainingTimer()" aria-label="Pausar/Reanudar" style="flex: 1; min-width: 100px; padding: 12px 16px; font-size: var(--text-sm);"><i data-lucide="pause" aria-hidden="true"></i> Pausar</button>
+                  <button id="training-next" type="button" class="btn btn-secondary control-btn" onclick="selectNextExercise()" aria-label="Siguiente ejercicio" style="flex: 1; min-width: 100px; padding: 12px 16px; font-size: var(--text-sm);">Siguiente <i data-lucide="chevron-right" aria-hidden="true"></i></button>
+                  <button type="button" class="btn control-btn finish" onclick="finishTraining()" aria-label="Finalizar entrenamiento" style="flex: 1; min-width: 100px; padding: 12px 16px; font-size: var(--text-sm); background: var(--pigment-sienna); color: white;"><i data-lucide="flag" aria-hidden="true"></i> Finalizar</button>
+                </div>
+              </section>
             </section>
 
-            <!-- Rest Overlay -->
-            <div id="training-rest-overlay" class="rest-overlay hidden" role="dialog" aria-modal="true" aria-label="Período de descanso">
-              <div class="rest-content" style="background: white; padding: var(--space-xl); border-radius: var(--radius-lg); text-align: center; max-width: 320px; margin: auto;">
-                <div class="rest-timer" aria-live="polite" aria-atomic="true" style="margin-bottom: var(--space-md);">
-                  <strong id="rest-countdown" style="font-size: var(--text-3xl); font-family: var(--font-display); color: var(--pigment-sage);">00:00</strong>
-                  <span style="display:block; color: var(--ink-muted); font-size: var(--text-sm);">Descanso</span>
-                </div>
-                <p id="rest-next-exercise" style="color: var(--ink-muted); margin-bottom: var(--space-lg);">Siguiente: <span id="rest-next-name" style="color: var(--ink); font-weight: 600;"></span></p>
-                <button id="training-rest-skip-overlay" type="button" class="btn btn-primary" onclick="skipTrainingRest()">Saltar descanso</button>
+          </div>
+
+          <!-- Rest Overlay -->
+          <div id="training-rest-overlay" class="rest-overlay hidden" role="dialog" aria-modal="true" aria-label="Período de descanso">
+            <div class="rest-content" style="background: white; padding: var(--space-xl); border-radius: var(--radius-lg); text-align: center; max-width: 320px; margin: auto;">
+              <div class="rest-timer" aria-live="polite" aria-atomic="true" style="margin-bottom: var(--space-md);">
+                <strong id="rest-countdown" style="font-size: var(--text-3xl); font-family: var(--font-display); color: var(--pigment-sage);">00:00</strong>
+                <span style="display:block; color: var(--ink-muted); font-size: var(--text-sm);">Descanso</span>
               </div>
+              <p id="rest-next-exercise" style="color: var(--ink-muted); margin-bottom: var(--space-lg);">Siguiente: <span id="rest-next-name" style="color: var(--ink); font-weight: 600;"></span></p>
+              <button id="training-rest-skip-overlay" type="button" class="btn btn-primary" onclick="skipTrainingRest()">Saltar descanso</button>
             </div>
-          </section>
+          </div>
 
           <!-- Exercise Details Drawer (Side panel on desktop, modal on mobile) -->
-          <aside id="exercise-details-drawer" class="drawer-panel hidden" aria-label="Detalles del ejercicio" role="complementary">
+          <aside id="exercise-details-drawer" class="drawer-panel hidden" aria-label="Detalles del ejercicio" role="complementary" style="position: fixed; right: 0; top: 0; bottom: 0; width: 380px; max-width: 90vw; z-index: 100; background: var(--paper); border-left: 1px solid var(--fiber); box-shadow: -8px 0 24px var(--lift-shadow); transform: translateX(100%); transition: transform var(--transition-base);">
             <div class="drawer-header" style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--fiber);">
               <h3 style="font-family: var(--font-display); font-size: var(--text-lg);">Detalles del ejercicio</h3>
               <button type="button" class="btn btn-ghost btn-icon" onclick="closeExerciseDetailsDrawer()" aria-label="Cerrar detalles"><i data-lucide="x" aria-hidden="true"></i></button>
             </div>
-            <div class="drawer-content" style="padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-lg);">
+            <div class="drawer-content" style="padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-lg); overflow-y: auto; height: calc(100% - 72px);">
               <div id="exercise-detail-muscles" class="detail-section">
                 <h4 style="display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-size: var(--text-base);"><i data-lucide="git-branch" aria-hidden="true"></i> Músculos trabajados</h4>
                 <p id="exercise-muscles-list" style="color: var(--ink-muted);"></p>
@@ -694,19 +714,15 @@
                 <ul id="exercise-tips-list" style="color: var(--ink-muted); padding-left: var(--space-lg); line-height: 1.8;"></ul>
               </div>
               <div id="exercise-detail-video-alt" class="detail-section">
-                <h4 style="display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-size: var(--text-base);"><i data-lucide="youtube" aria-hidden="true"></i> Video alternativo</h4>
+                <h4 style="display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-size: var(--text-base);"><i data-lucide="tv" aria-hidden="true"></i> Video alternativo</h4>
                 <div id="exercise-youtube-alt" class="printed-video" style="display:none; aspect-ratio: 16/9; background: #1a1a1a; border-radius: var(--radius-md);"></div>
                 <p class="video-alt-hint" style="color: var(--ink-muted); font-size: var(--text-sm);">Se abre en YouTube si está disponible</p>
               </div>
             </div>
           </aside>
 
-          <!-- Complete Exercise Action -->
-          <div class="workout-action-printed" style="margin-top: auto;">
-            <button class="btn btn-primary btn-block btn-lg" onclick="completeSelectedExercise()" aria-label="Completar ejercicio">
-              <i data-lucide="check" aria-hidden="true"></i> Completar ejercicio
-            </button>
-          </div>
+          <!-- Drawer backdrop -->
+          <div id="drawer-backdrop" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 99; opacity: 0; transition: opacity var(--transition-base);" aria-hidden="true"></div>
         </div>
       </section>
 

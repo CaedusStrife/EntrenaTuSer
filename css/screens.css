@@ -1357,6 +1357,243 @@
 .control-btn.finish { background: var(--pigment-sienna); color: white; }
 
 /* ==========================================================================
+   WORKOUT SPLIT LAYOUT
+   ========================================================================== */
+
+.workout-split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-lg);
+}
+
+.exercise-list-panel {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exercise-list-header {
+  padding: var(--space-md);
+  background: var(--water);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--fiber);
+  flex-shrink: 0;
+}
+
+.exercise-list-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.exercise-count {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: var(--space-xs);
+}
+
+.exercise-categories-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.exercise-active-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.video-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.video-placeholder i {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-md);
+  opacity: 0.4;
+}
+
+.video-placeholder h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.video-placeholder p {
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+/* Exercise card info button */
+.exercise-card-info {
+  margin-left: auto;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.exercise-card-info:hover {
+  color: var(--pigment-sage);
+  background: rgba(141, 163, 153, 0.1);
+}
+
+.exercise-card-info:focus-visible {
+  outline: 2px solid var(--pigment-sage);
+  outline-offset: 2px;
+}
+
+/* Drawer panel */
+.drawer-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 90vw;
+  z-index: 100;
+  background: var(--paper);
+  border-left: 1px solid var(--fiber);
+  box-shadow: -8px 0 24px var(--lift-shadow);
+  transform: translateX(100%);
+  transition: transform var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-panel:not(.hidden) {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--fiber);
+  flex-shrink: 0;
+}
+
+.drawer-content {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.detail-section h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  margin-bottom: var(--space-sm);
+}
+
+.detail-section p,
+.detail-section ul {
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detail-section ul {
+  padding-left: var(--space-lg);
+}
+
+.video-alt-hint {
+  font-size: var(--text-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Drawer backdrop */
+#drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+#drawer-backdrop:not(.hidden) {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .workout-split {
+    flex-direction: column;
+  }
+  
+  .exercise-list-panel {
+    flex: 0 0 auto;
+    max-height: 40vh;
+  }
+  
+  .exercise-active-panel {
+    flex: 1;
+    min-height: 60vh;
+  }
+  
+  .drawer-panel {
+    width: 100%;
+    max-width: 100%;
+    bottom: 0;
+    top: auto;
+    height: 70vh;
+    max-height: 70vh;
+    border-left: none;
+    border-top: 1px solid var(--fiber);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(100%);
+  }
+  
+  .drawer-panel:not(.hidden) {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .exercise-list-panel {
+    flex: 0 0 auto;
+    max-height: 35vh;
+  }
+  
+  .control-actions {
+    flex-direction: column;
+  }
+  
+  .control-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
    MAP SCREEN
    ========================================================================== */
 
