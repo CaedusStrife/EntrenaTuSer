@@ -200,7 +200,8 @@ async function findNearbyExercisePlaces(latitude, longitude) {
         q: query.q,
         lat: String(latitude),
         lon: String(longitude),
-        limit: '30'
+        limit: '50',
+        radius: String(PLACE_RADIUS_METERS)
       });
       const endpoint = `https://photon.komoot.io/api/?${searchParams}`;
 
