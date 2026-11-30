@@ -19,7 +19,7 @@ import './notifications.js';
 import './navigation.js';
 import './auth.js';
 import './chatbot.js';
-import './accessibility.js';
+import { initAccessibility } from './accessibility.js';
 import './routines.js';
 import './map.js';
 import './exercise-videos.js';
@@ -62,6 +62,9 @@ function closeLegalModal(modalId) {
 function initMain() {
   // Initialize Lucide icons
   createIcons({ icons });
+
+  // Initialize accessibility widget
+  initAccessibility();
 
   // Close on Escape key
   document.addEventListener('keydown', (e) => {

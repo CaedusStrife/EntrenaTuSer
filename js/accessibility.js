@@ -213,7 +213,7 @@ async function updateFontSize(action) {
 }
 
 // Initialize accessibility widget after DOM is ready
-function initAccessibility() {
+export function initAccessibility() {
   accessibilityToggle = document.getElementById('accessibility-toggle');
   accessibilityPanel = document.getElementById('accessibility-panel');
   accessibilityClose = document.getElementById('accessibility-close');
@@ -281,13 +281,6 @@ window.addEventListener('storage', e => {
     applyAccessibilityPreferences(getLocalPreferences());
   }
 });
-
-// Initialize when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initAccessibility);
-} else {
-  initAccessibility();
-}
 
 // Listen for login/logout events to reload preferences
 window.addEventListener('user-authenticated', () => {
