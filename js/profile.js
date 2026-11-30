@@ -664,20 +664,29 @@ function createToastContainer() {
 /**
  * Initializes the profile page - loads data and sets up event listeners.
  */
+let profileInitAbortController = null;
+
 function initProfilePage() {
+  // Clean up previous event listeners if re-initializing
+  if (profileInitAbortController) {
+    profileInitAbortController.abort();
+  }
+  profileInitAbortController = new AbortController();
+  const { signal } = profileInitAbortController;
+
   // Load profile data
   loadProfile();
 
   // Edit profile modal form
   const editProfileForm = document.getElementById('edit-profile-form');
   if (editProfileForm) {
-    editProfileForm.addEventListener('submit', saveProfile);
+    editProfileForm.addEventListener('submit', saveProfile, { signal });
   }
 
   // Change password modal form
   const changePasswordForm = document.getElementById('change-password-form');
   if (changePasswordForm) {
-    changePasswordForm.addEventListener('submit', changePassword);
+    changePasswordForm.addEventListener('submit', changePassword, { signal });
   }
 
   // Accessibility preferences (auto-save on change) - sync with accessibility.js
@@ -702,7 +711,7 @@ function initProfilePage() {
         statusEl.classList.remove('hidden');
         setTimeout(() => statusEl.classList.add('hidden'), 2000);
       }
-    });
+    }, { signal });
   });
 
   // Delete confirmation input
@@ -713,7 +722,7 @@ function initProfilePage() {
     btn.addEventListener('click', () => {
       btn.closest('.modal-overlay')?.classList.add('hidden');
       document.body.style.overflow = '';
-    });
+    }, { signal });
   });
 
   // Close modals on overlay click
@@ -723,7 +732,7 @@ function initProfilePage() {
         overlay.classList.add('hidden');
         document.body.style.overflow = '';
       }
-    });
+    }, { signal });
   });
 
   // Close modals on Escape key
@@ -734,12 +743,12 @@ function initProfilePage() {
         document.body.style.overflow = '';
       });
     }
-  });
+  }, { signal });
 
   // Edit profile trigger button (in hero)
   const editTrigger = document.getElementById('edit-profile-trigger');
   if (editTrigger) {
-    editTrigger.addEventListener('click', openEditProfileModal);
+    editTrigger.addEventListener('click', openEditProfileModal, { signal });
   }
 
   // Initialize lucide icons
@@ -754,13 +763,16 @@ function setupProfileScreenListener() {
   const profileScreen = document.getElementById('screen-profile');
   if (!profileScreen) return;
 
-  // Use MutationObserver to detect when screen becomes active
+  // Use MutationObserver to detect when screen becomes active/inactive
   const observer = new MutationObserver(mutations => {
     mutations.forEach(mutation => {
       if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
         const target = mutation.target;
-        if (target.classList.contains('active') && target.id === 'screen-profile') {
+        const isActive = target.classList.contains('active') && target.id === 'screen-profile';
+        if (isActive) {
           initProfilePage();
+        } else {
+          cleanupProfilePage();
         }
       }
     });
@@ -779,6 +791,14 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', setupProfileScreenListener);
 } else {
   setupProfileScreenListener();
+}
+
+// Cleanup when profile screen becomes inactive
+function cleanupProfilePage() {
+  if (profileInitAbortController) {
+    profileInitAbortController.abort();
+    profileInitAbortController = null;
+  }
 }
 
 // Export for global access
