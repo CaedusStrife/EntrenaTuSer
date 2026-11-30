@@ -534,6 +534,125 @@ async function confirmDeleteRoutine(routineId) {
 
 // Export for global access
 window.loadRoutines = loadRoutines;
+
+// Chatbot integration: parse routine text and show save button
+window.routinesModule = {
+  /**
+   * Parses a routine from chatbot text and shows a save button in the message.
+   * @param {string} reply - The chatbot reply text.
+   * @param {HTMLElement} msgEl - The message element to attach the button to.
+   */
+  async showSaveRoutineButton(reply, msgEl) {
+    // Check if reply contains a routine (starts with "Rutina de")
+    if (!reply.trim().startsWith('Rutina de')) return;
+
+    // Parse routine from text
+    const routineData = this.parseRoutineFromText(reply);
+    if (!routineData || routineData.exercises.length === 0) return;
+
+    // Remove any existing save button
+    const existingBtn = msgEl.querySelector('.save-routine-btn');
+    if (existingBtn) existingBtn.remove();
+
+    // Create save button
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'btn btn-primary save-routine-btn';
+    saveBtn.style.marginTop = 'var(--space-md)';
+    saveBtn.innerHTML = '<i data-lucide="save" aria-hidden="true"></i> Guardar rutina';
+    saveBtn.addEventListener('click', () => {
+      this.openWizardWithRoutine(routineData);
+    });
+
+    msgEl.appendChild(saveBtn);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  /**
+   * Parses routine text into structured data.
+   * @param {string} text - The routine text from chatbot.
+   * @returns {Object|null} Parsed routine data or null.
+   */
+  parseRoutineFromText(text) {
+    const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length === 0) return null;
+
+    // First line is the routine name (e.g., "Rutina de pierna:")
+    const name = lines[0].replace(':', '').trim();
+    
+    // Find exercise lines (numbered items)
+    const exerciseLines = lines.filter(l => /^\d+\./.test(l));
+    const exercises = [];
+    let order = 1;
+
+    for (const line of exerciseLines) {
+      // Format: "1. Sentadillas - 3 series x 12 reps"
+      const match = line.match(/^\d+\.\s*(.+?)\s*-\s*(\d+)\s*series?\s*x\s*(\d+)\s*reps?/i);
+      if (match) {
+        const exerciseName = match[1].trim();
+        const series = parseInt(match[2], 10);
+        const reps = parseInt(match[3], 10);
+        
+        // Try to find matching exercise in allExercises
+        const matchedExercise = allExercises.find(ex => 
+          ex.name.toLowerCase().includes(exerciseName.toLowerCase()) ||
+          exerciseName.toLowerCase().includes(ex.name.toLowerCase())
+        );
+        
+        if (matchedExercise) {
+          exercises.push({
+            exerciseId: matchedExercise.id,
+            order: order++,
+            series,
+            reps,
+            restSeconds: 60
+          });
+        }
+      }
+    }
+
+    if (exercises.length === 0) return null;
+
+    return {
+      name,
+      description: 'Rutina generada por el asistente',
+      goal: 'strength',
+      level: 'intermediate',
+      exercises
+    };
+  },
+
+  /**
+   * Opens the routine wizard pre-filled with parsed routine data.
+   * @param {Object} routineData - Parsed routine data.
+   */
+  openWizardWithRoutine(routineData) {
+    // Reset wizard and load routine data
+    window.routineWizard.routineData = {
+      id: null,
+      name: routineData.name,
+      description: routineData.description,
+      goal: routineData.goal,
+      level: routineData.level,
+      duration: 30,
+      frequency: 3,
+      exercises: routineData.exercises.map(e => ({
+        exerciseId: e.exerciseId,
+        order: e.order,
+        series: e.series,
+        reps: e.reps,
+        restSeconds: e.restSeconds
+      }))
+    };
+    window.routineWizard.goToStep(1);
+    document.getElementById('routine-modal').classList.remove('hidden');
+
+    // Load exercises for selector (needed for wizard)
+    window.loadExercisesForWizard?.().then(() => {
+      window.renderExerciseSelector?.();
+    });
+  }
+};
+
 window.openRoutineModal = () => {
   // Reset wizard for new routine
   window.routineWizard.routineData = { id: null, name: '', description: '', goal: 'strength', level: 'intermediate', duration: 30, frequency: 3, exercises: [] };

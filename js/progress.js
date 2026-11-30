@@ -347,11 +347,57 @@ function setupGoalEdit() {
   }
 }
 
+/**
+ * Updates the dashboard avatar from localStorage user data.
+ * Called on progress screen initialization.
+ */
+function updateDashboardAvatarFromStorage() {
+  const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
+  if (!userData.avatar) return;
+
+  const avatarEl = document.getElementById('progress-avatar-dashboard');
+  const avatarImgEl = document.getElementById('progress-avatar-img');
+  const avatarInitialsEl = document.getElementById('progress-avatar-initials');
+
+  if (!avatarEl || !avatarInitialsEl) return;
+
+  if (userData.avatar?.photoUrl && avatarImgEl) {
+    avatarImgEl.src = userData.avatar.photoUrl;
+    avatarImgEl.style.display = 'block';
+    avatarInitialsEl.style.display = 'none';
+  } else {
+    if (avatarImgEl) avatarImgEl.style.display = 'none';
+    avatarInitialsEl.style.display = 'block';
+
+    if (userData.avatar?.color) {
+      const adjustColor = (color, amount) => {
+        const hex = color.replace('#', '');
+        const num = parseInt(hex, 16);
+        const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+        const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amount));
+        const b = Math.max(0, Math.min(255, (num & 0x0000ff) + amount));
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      };
+      avatarEl.style.background = `linear-gradient(135deg, ${userData.avatar.color}, ${adjustColor(userData.avatar.color, -30)})`;
+    }
+    avatarInitialsEl.textContent =
+      userData.avatar?.initials ||
+      userData.fullName
+        .split(' ')
+        .map(n => n[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 3);
+  }
+}
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('progress-goal-form')?.addEventListener('submit', saveGoal);
   setupGoalEdit();
   loadProgress();
+  // Initialize dashboard avatar from localStorage
+  updateDashboardAvatarFromStorage();
 });
 
 // Export for global access

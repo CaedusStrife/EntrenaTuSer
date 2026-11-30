@@ -4,7 +4,7 @@ let placesLayer;
 let placesRequest;
 let searchTimer;
 
-const PLACE_RADIUS_METERS = 2000;
+const PLACE_RADIUS_METERS = 3000; // 3km radius
 const PARK_CACHE = new Map();
 const PARK_CACHE_TTL = 10 * 60 * 1000;
 
@@ -167,7 +167,7 @@ async function findNearbyExercisePlaces(latitude, longitude) {
 
   const status = document.getElementById('location-status');
   const container = document.getElementById('nearby-places');
-  if (container) container.innerHTML = '<p class="places-loading">Buscando parques públicos...</p>';
+  if (container) container.innerHTML = '<p class="places-loading">Buscando parques y gimnasios...</p>';
 
   if (placesRequest) placesRequest.abort();
   const request = new AbortController();
@@ -179,78 +179,95 @@ async function findNearbyExercisePlaces(latitude, longitude) {
 
   if (cached && Date.now() - cached.createdAt < PARK_CACHE_TTL) {
     renderPlaceResults(cached.places, latitude, longitude);
-    status.textContent = `Se encontraron ${cached.places.length} zonas verdes cercanas a tu ubicación.`;
+    status.textContent = `Se encontraron ${cached.places.length} lugares cercanos a tu ubicación.`;
     addParkMarkers(cached.places);
     return;
   }
 
   // Photon (komoot): buscador sobre datos de OpenStreetMap, sin API key.
-  // Overpass es la herramienta adecuada para POIs pero no es alcanzable desde
-  // todas las redes (406/timeout en todos los mirrors probados). Nominatim
-  // prohíbe búsquedas de POIs en su política de uso. Se filtra en cliente por
-  // distancia (2 km) y por tipo de zona verde.
-  status.textContent = `Buscando zonas verdes cerca de ${formatCoordinates(latitude, longitude)}...`;
+  // Buscamos tanto parques como gimnasios.
+  status.textContent = `Buscando lugares para entrenar cerca de ${formatCoordinates(latitude, longitude)}...`;
 
-  const searchParams = new URLSearchParams({
-    q: 'parque',
-    lat: String(latitude),
-    lon: String(longitude),
-    limit: '30'
-  });
-  const endpoint = `https://photon.komoot.io/api/?${searchParams}`;
+  const allPlaces = [];
+  const searchQueries = [
+    { q: 'parque', type: 'park', values: new Set(['park', 'garden', 'forest', 'nature_reserve', 'recreation_ground', 'dog_park']) },
+    { q: 'gimnasio', type: 'gym', values: new Set(['fitness_centre', 'gym', 'sports_centre']) }
+  ];
 
   try {
-    const response = await fetch(endpoint, {
-      method: 'GET',
-      signal: request.signal
+    for (const query of searchQueries) {
+      const searchParams = new URLSearchParams({
+        q: query.q,
+        lat: String(latitude),
+        lon: String(longitude),
+        limit: '30'
+      });
+      const endpoint = `https://photon.komoot.io/api/?${searchParams}`;
+
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        signal: request.signal
+      });
+
+      if (!response.ok) continue;
+      const results = await response.json();
+
+      const places = deduplicatePlaces((results.features || [])
+        .map((feature) => {
+          const coords = feature.geometry?.coordinates;
+          const props = feature.properties || {};
+          if (!Array.isArray(coords) || coords.length < 2) return null;
+
+          const lon = Number(coords[0]);
+          const lat = Number(coords[1]);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+          if (props.osm_value && !query.values.has(props.osm_value)) return null;
+
+          return {
+            tags: {
+              leisure: query.type === 'park' ? 'park' : 'fitness_centre',
+              name: props.name || (query.type === 'park' ? 'Zona verde' : 'Gimnasio'),
+              operator: props.operator,
+              description: props.description
+            },
+            coordinates: [lat, lon]
+          };
+        })
+        .filter(Boolean)
+        .filter((place) => workoutMap.distance([latitude, longitude], place.coordinates) <= PLACE_RADIUS_METERS)
+        .sort((a, b) => {
+          const distanceA = workoutMap.distance([latitude, longitude], a.coordinates);
+          const distanceB = workoutMap.distance([latitude, longitude], b.coordinates);
+          return distanceA - distanceB;
+        })
+        .slice(0, 20));
+
+      allPlaces.push(...places);
+    }
+
+    // Sort all places by distance
+    allPlaces.sort((a, b) => {
+      const distanceA = workoutMap.distance([latitude, longitude], a.coordinates);
+      const distanceB = workoutMap.distance([latitude, longitude], b.coordinates);
+      return distanceA - distanceB;
     });
 
-    if (!response.ok) throw new Error(`Photon respondió con ${response.status}`);
-    const results = await response.json();
-    const GREEN_VALUES = new Set(['park', 'garden', 'forest', 'nature_reserve', 'recreation_ground', 'dog_park']);
-    const places = deduplicatePlaces((results.features || [])
-      .map((feature) => {
-        const coords = feature.geometry?.coordinates;
-        const props = feature.properties || {};
-        if (!Array.isArray(coords) || coords.length < 2) return null;
+    // Limit total results
+    const finalPlaces = allPlaces.slice(0, 30);
 
-        const lon = Number(coords[0]);
-        const lat = Number(coords[1]);
-        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-        if (props.osm_value && !GREEN_VALUES.has(props.osm_value)) return null;
+    PARK_CACHE.set(cacheKey, { createdAt: Date.now(), places: finalPlaces });
 
-        return {
-          tags: {
-            leisure: 'park',
-            name: props.name || 'Zona verde',
-            operator: props.operator,
-            description: props.description
-          },
-          coordinates: [lat, lon]
-        };
-      })
-      .filter(Boolean)
-      .filter((place) => workoutMap.distance([latitude, longitude], place.coordinates) <= PLACE_RADIUS_METERS)
-      .sort((a, b) => {
-        const distanceA = workoutMap.distance([latitude, longitude], a.coordinates);
-        const distanceB = workoutMap.distance([latitude, longitude], b.coordinates);
-        return distanceA - distanceB;
-      })
-      .slice(0, 30));
+    addParkMarkers(finalPlaces);
 
-    PARK_CACHE.set(cacheKey, { createdAt: Date.now(), places });
-
-    addParkMarkers(places);
-
-    renderPlaceResults(places, latitude, longitude);
-    status.textContent = `Se encontraron ${places.length} zonas verdes cercanas a tu ubicación.`;
+    renderPlaceResults(finalPlaces, latitude, longitude);
+    status.textContent = `Se encontraron ${finalPlaces.length} lugares para entrenar cercanos a tu ubicación.`;
   } catch (error) {
     if (error.name === 'AbortError') return;
     const cached = PARK_CACHE.get(cacheKey);
     if (cached) {
       renderPlaceResults(cached.places, latitude, longitude);
       addParkMarkers(cached.places);
-      status.textContent = `Se encontraron ${cached.places.length} zonas verdes cercanas a tu ubicación.`;
+      status.textContent = `Se encontraron ${cached.places.length} lugares para entrenar cercanos a tu ubicación.`;
       return;
     }
   } finally {

@@ -109,7 +109,7 @@
   font-family: var(--font-body);
   font-size: var(--text-base);
   color: var(--ink);
-  background: white;
+  background: var(--paper);
   border: 2px solid var(--fiber);
   border-radius: var(--radius-md);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -149,7 +149,7 @@
    ========================================================================== */
 
 .card {
-  background: white;
+  background: var(--paper);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   box-shadow: 0 8px 20px var(--lift-shadow);
@@ -181,7 +181,7 @@
    ACCORDION
    ========================================================================== */
 
-.accordion { border: 1px solid var(--fiber); border-radius: var(--radius-md); overflow: hidden; background: white; box-shadow: 0 8px 20px var(--lift-shadow); }
+.accordion { border: 1px solid var(--fiber); border-radius: var(--radius-md); overflow: hidden; background: var(--paper); box-shadow: 0 8px 20px var(--lift-shadow); }
 .accordion-item { border-bottom: 1px solid var(--fiber); }
 .accordion-item:last-child { border-bottom: none; }
 
@@ -234,7 +234,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  background: white;
+  background: var(--water);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -254,7 +254,7 @@
 @media (max-width: 480px) { .medals-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .medal-card {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--fiber);
   border-radius: var(--radius-md);
   padding: var(--space-md);
@@ -279,7 +279,7 @@
 
 .routines-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
 .routine-card {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--fiber);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
@@ -317,7 +317,7 @@
    ========================================================================== */
 
 .chart-frame {
-  background: white;
+  background: var(--paper);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   box-shadow: 0 8px 20px var(--lift-shadow);
@@ -351,7 +351,7 @@
    ========================================================================== */
 
 .goal-panel {
-  background: white;
+  background: var(--paper);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   box-shadow: 0 8px 20px var(--lift-shadow);
@@ -552,7 +552,7 @@
 .modal-overlay.hidden { display: none; }
 
 .modal-sheet {
-  background: white;
+  background: var(--paper);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   max-width: 500px;
@@ -590,7 +590,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--fiber);
-  background: white;
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -849,7 +849,7 @@
   justify-content: space-between;
   width: 100%;
   border-top: 1px solid var(--fiber);
-  background: white;
+  background: var(--paper);
   position: sticky;
   bottom: 0;
   border-bottom: 1px solid var(--fiber);
@@ -879,7 +879,7 @@
 }
 
 .app-confirm-sheet {
-  background: white;
+  background: var(--paper);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   max-width: 400px;
@@ -974,7 +974,7 @@
   z-index: 2; /* Ensure it stays above content */
   position: sticky;
   bottom: 0;
-  background: white;
+  background: var(--paper);
   z-index: 2;
   border-top: 1px solid var(--fiber);
   padding: var(--space-md) var(--space-lg);

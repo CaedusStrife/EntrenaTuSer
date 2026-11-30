@@ -260,6 +260,11 @@
               <label class="bowl-label" for="edit-email">Correo electrónico</label>
               <input id="edit-email" type="email" maxlength="254" required class="form-input" autocomplete="email">
             </div>
+            <div class="form-group bowl">
+              <label class="bowl-label" for="edit-avatar-photo">Foto de perfil</label>
+              <input id="edit-avatar-photo" type="file" accept="image/*" class="form-input" style="padding: 8px;">
+              <p class="form-hint" style="margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--ink-muted);">PNG, JPG o WebP. Máx. 2 MB.</p>
+            </div>
             <div class="form-row">
               <div class="form-group bowl">
                 <label class="bowl-label" for="edit-avatar-color">Color de avatar</label>
@@ -356,10 +361,10 @@
       <!-- Login Footer - Solo enlaces legales esenciales -->
       <footer class="login-legal-footer" role="contentinfo">
         <nav class="login-footer-links" aria-label="Enlaces legales">
-          <a href="#" id="login-footer-terms" class="login-footer-link">Términos y Condiciones</a>
-          <a href="#" id="login-footer-privacy" class="login-footer-link">Política de Privacidad</a>
-          <a href="#" id="login-footer-cookies" class="login-footer-link">Política de Cookies</a>
-          <a href="#" id="login-footer-contact" class="login-footer-link">Contacto</a>
+          <a href="#" id="login-footer-terms" class="login-footer-link washi-tape">Términos y Condiciones</a>
+          <a href="#" id="login-footer-privacy" class="login-footer-link washi-tape">Política de Privacidad</a>
+          <a href="#" id="login-footer-cookies" class="login-footer-link washi-tape">Política de Cookies</a>
+          <a href="#" id="login-footer-contact" class="login-footer-link washi-tape">Contacto</a>
         </nav>
       </footer>
 
@@ -377,9 +382,12 @@
           <div class="hero-main">
             <div class="hero-title-group">
               <h1 id="progress-title" class="hero-title">Mi <span>Progreso</span></h1>
-              <p class="hero-subtitle">Visualiza tu evolución. Cada gota cuenta en tu camino.</p>
+              <p class="hero-subtitle">Tus números, tu evolución. Minutos, rachas y metas en un vistazo.</p>
             </div>
-            <div id="progress-avatar-3d-dashboard" class="hero-avatar" tabindex="0" role="button" aria-label="Ver avatar 3D">3D</div>
+            <div id="progress-avatar-dashboard" class="hero-avatar" aria-label="Avatar del usuario">
+              <img id="progress-avatar-img" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+              <span id="progress-avatar-initials">U</span>
+            </div>
           </div>
           <div class="hero-stats">
             <span id="hero-level" class="stat-chip">Nivel 1</span>
@@ -561,7 +569,7 @@
           <div class="hero-main">
             <div class="hero-title-group">
               <h1 id="workout-title" class="hero-title">Entrena<span>miento</span></h1>
-              <p class="hero-subtitle">Elige tu ejercicio. El video te guía. El agua recuerda tu esfuerzo.</p>
+              <p class="hero-subtitle">Video guía + temporizador. Solo tienes que moverte.</p>
             </div>
             <div class="hero-stats">
               <span id="workout-routine-badge" class="stat-chip hidden">Sin rutina activa</span>
@@ -696,7 +704,7 @@
           <div class="hero-main">
             <div class="hero-title-group">
               <h1 id="map-title" class="hero-title">Mapa y <span>Ubicación</span></h1>
-              <p class="hero-subtitle">El agua te guía. Encuentra zonas verdes cerca de ti.</p>
+              <p class="hero-subtitle">Parques, gimnasios y pistas a ≤ 3 km. Usa tu ubicación real.</p>
             </div>
             <button type="button" id="locate-button-hero" class="btn btn-primary" aria-label="Usar mi ubicación actual"><i data-lucide="navigation" aria-hidden="true"></i> Mi ubicación</button>
           </div>
@@ -791,7 +799,7 @@
           <div class="hero-main">
             <div class="hero-title-group">
               <h1 id="routines-title" class="hero-title">Mis <span>Rutinas</span></h1>
-              <p class="hero-subtitle">Crea, edita, duplica. Cada rutina es una hoja en tu baño.</p>
+              <p class="hero-subtitle">Crea rutinas en 3 pasos: nombre → ejercicios → guarda. El chatbot ayuda.</p>
             </div>
             <button type="button" class="btn btn-primary" onclick="openRoutineModal()" aria-label="Crear nueva rutina"><i data-lucide="plus" aria-hidden="true"></i> Nueva rutina</button>
           </div>
@@ -970,7 +978,7 @@
           <div class="hero-main">
             <div class="hero-title-group">
               <h1 id="profile-title" class="hero-title">Mi <span>Perfil</span></h1>
-              <p class="hero-subtitle">Gestiona tu información y preferencias</p>
+              <p class="hero-subtitle">Tu foto, tu nombre, tu contraseña. 5 opciones de accesibilidad. Todo editable.</p>
             </div>
           </div>
         </header>
@@ -980,8 +988,9 @@
           <!-- Avatar & Basic Info -->
           <section class="profile-hero" aria-labelledby="profile-avatar-heading">
             <div class="profile-avatar-wrapper">
-              <div id="profile-avatar-3d" class="profile-avatar-large" role="img" aria-label="Avatar del usuario">
-                <span>U</span>
+              <div id="profile-avatar" class="profile-avatar-large" role="img" aria-label="Avatar del usuario">
+                <img id="profile-avatar-img" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                <span id="profile-avatar-initials">U</span>
               </div>
               <button type="button" class="btn btn-ghost btn-icon" id="edit-profile-trigger" aria-label="Editar avatar">
                 <i data-lucide="edit-2" aria-hidden="true"></i>

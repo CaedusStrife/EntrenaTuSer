@@ -93,17 +93,32 @@ function applyPreferencesToUI(prefs) {
  * @param {Object} profile.avatar - Avatar data.
  * @param {string} profile.avatar.color - Avatar background color.
  * @param {string} profile.avatar.initials - Avatar initials.
+ * @param {string} profile.avatar.photoUrl - Avatar photo URL (optional).
  */
 function updateUserDisplay(profile) {
   const userNameEl = document.getElementById('user-name');
   const userInitialsEl = document.getElementById('user-initials');
   const userAvatarEl = document.getElementById('user-avatar');
+  const userAvatarImgEl = document.getElementById('user-avatar-img');
 
   if (userNameEl) userNameEl.textContent = profile.fullName || 'Usuario';
   if (userInitialsEl && profile.avatar?.initials)
     userInitialsEl.textContent = profile.avatar.initials;
-  if (userAvatarEl && profile.avatar?.color)
+  
+  if (userAvatarEl && userAvatarImgEl) {
+    if (profile.avatar?.photoUrl) {
+      userAvatarImgEl.src = profile.avatar.photoUrl;
+      userAvatarImgEl.style.display = 'block';
+      if (userInitialsEl) userInitialsEl.style.display = 'none';
+    } else {
+      userAvatarImgEl.style.display = 'none';
+      if (userInitialsEl) userInitialsEl.style.display = 'block';
+      if (profile.avatar?.color)
+        userAvatarEl.style.backgroundColor = profile.avatar.color;
+    }
+  } else if (userAvatarEl && profile.avatar?.color) {
     userAvatarEl.style.backgroundColor = profile.avatar.color;
+  }
 }
 
 // Update hero identity display (Profile screen)
@@ -115,32 +130,92 @@ function updateUserDisplay(profile) {
  * @param {Object} profile.avatar - Avatar data.
  * @param {string} profile.avatar.color - Avatar background color.
  * @param {string} profile.avatar.initials - Avatar initials.
+ * @param {string} profile.avatar.photoUrl - Avatar photo URL (optional).
  */
 function updateHeroDisplay(profile) {
   const nameEl = document.getElementById('profile-display-name');
   const emailEl = document.getElementById('profile-display-email');
-  const avatarEl = document.getElementById('profile-avatar-3d');
+  const avatarEl = document.getElementById('profile-avatar');
+  const avatarImgEl = document.getElementById('profile-avatar-img');
+  const avatarInitialsEl = document.getElementById('profile-avatar-initials');
 
   if (nameEl) nameEl.textContent = profile.fullName || 'Usuario';
   if (emailEl) emailEl.textContent = profile.email || '';
-  if (avatarEl && profile.avatar?.color) {
-    /**
-     * Adjusts a color's brightness.
-     * @param {string} color - Hex color string (e.g., '#4adecd').
-     * @param {number} amount - Amount to adjust (-255 to 255).
-     * @returns {string} Adjusted hex color.
-     */
-    const adjustColor = (color, amount) => {
-      const hex = color.replace('#', '');
-      const num = parseInt(hex, 16);
-      const r = Math.max(0, Math.min(255, (num >> 16) + amount));
-      const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amount));
-      const b = Math.max(0, Math.min(255, (num & 0x0000ff) + amount));
-      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
-    };
-    avatarEl.style.background = `linear-gradient(135deg, ${profile.avatar.color}, ${adjustColor(profile.avatar.color, -30)})`;
-    avatarEl.textContent =
-      profile.avatar.initials ||
+  
+  if (avatarEl && avatarImgEl && avatarInitialsEl) {
+    if (profile.avatar?.photoUrl) {
+      avatarImgEl.src = profile.avatar.photoUrl;
+      avatarImgEl.style.display = 'block';
+      avatarInitialsEl.style.display = 'none';
+    } else {
+      avatarImgEl.style.display = 'none';
+      avatarInitialsEl.style.display = 'block';
+      
+      if (profile.avatar?.color) {
+        /**
+         * Adjusts a color's brightness.
+         * @param {string} color - Hex color string (e.g., '#4adecd').
+         * @param {number} amount - Amount to adjust (-255 to 255).
+         * @returns {string} Adjusted hex color.
+         */
+        const adjustColor = (color, amount) => {
+          const hex = color.replace('#', '');
+          const num = parseInt(hex, 16);
+          const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+          const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amount));
+          const b = Math.max(0, Math.min(255, (num & 0x0000ff) + amount));
+          return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+        };
+        avatarEl.style.background = `linear-gradient(135deg, ${profile.avatar.color}, ${adjustColor(profile.avatar.color, -30)})`;
+      }
+      avatarInitialsEl.textContent =
+        profile.avatar?.initials ||
+        profile.fullName
+          .split(' ')
+          .map(n => n[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 3);
+    }
+  }
+}
+
+/**
+ * Updates the dashboard avatar display.
+ * @param {Object} profile - User profile data.
+ * @param {Object} profile.avatar - Avatar data.
+ * @param {string} profile.avatar.color - Avatar background color.
+ * @param {string} profile.avatar.initials - Avatar initials.
+ * @param {string} profile.avatar.photoUrl - Avatar photo URL (optional).
+ */
+function updateDashboardAvatar(profile) {
+  const avatarEl = document.getElementById('progress-avatar-dashboard');
+  const avatarImgEl = document.getElementById('progress-avatar-img');
+  const avatarInitialsEl = document.getElementById('progress-avatar-initials');
+  
+  if (!avatarEl || !avatarInitialsEl) return;
+
+  if (profile.avatar?.photoUrl && avatarImgEl) {
+    avatarImgEl.src = profile.avatar.photoUrl;
+    avatarImgEl.style.display = 'block';
+    avatarInitialsEl.style.display = 'none';
+  } else {
+    if (avatarImgEl) avatarImgEl.style.display = 'none';
+    avatarInitialsEl.style.display = 'block';
+    
+    if (profile.avatar?.color) {
+      const adjustColor = (color, amount) => {
+        const hex = color.replace('#', '');
+        const num = parseInt(hex, 16);
+        const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+        const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amount));
+        const b = Math.max(0, Math.min(255, (num & 0x0000ff) + amount));
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      };
+      avatarEl.style.background = `linear-gradient(135deg, ${profile.avatar.color}, ${adjustColor(profile.avatar.color, -30)})`;
+    }
+    avatarInitialsEl.textContent =
+      profile.avatar?.initials ||
       profile.fullName
         .split(' ')
         .map(n => n[0])
@@ -193,6 +268,7 @@ async function loadProfile() {
     localStorage.setItem('user_data', JSON.stringify(userData));
 
     updateUserDisplay(profile);
+    updateDashboardAvatar(profile);
 
     // Update display info in profile screen
     document.getElementById('profile-info-name').textContent = profile.fullName || '—';
@@ -225,6 +301,30 @@ async function saveProfile(event) {
       .value.trim()
       .toUpperCase();
 
+    // Handle photo upload
+    const photoInput = document.getElementById('edit-avatar-photo');
+    let photoUrl = null;
+    
+    if (photoInput?.files?.[0]) {
+      const file = photoInput.files[0];
+      // Validate file size (max 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('La imagen debe ser menor a 2 MB', 'error');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        return;
+      }
+      // Validate file type
+      if (!file.type.match(/^image\/(jpeg|png|webp)$/)) {
+        showToast('Formato no soportado. Use PNG, JPG o WebP', 'error');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        return;
+      }
+      // Convert to base64
+      photoUrl = await fileToBase64(file);
+    }
+
     await window.apiRequest('/api/user/profile', {
       method: 'PUT',
       body: JSON.stringify({
@@ -232,7 +332,7 @@ async function saveProfile(event) {
         Email: email,
         AvatarColor: avatarColor,
         AvatarInitials: avatarInitials,
-        PhotoUrl: null,
+        PhotoUrl: photoUrl,
       }),
     });
 
@@ -240,19 +340,19 @@ async function saveProfile(event) {
     const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
     userData.fullName = fullName;
     userData.email = email;
-    userData.avatar = { color: avatarColor, initials: avatarInitials };
+    userData.avatar = { color: avatarColor, initials: avatarInitials, photoUrl };
     localStorage.setItem('user_data', JSON.stringify(userData));
 
     // Update displays
     updateUserDisplay({
       fullName,
       email,
-      avatar: { color: avatarColor, initials: avatarInitials },
+      avatar: { color: avatarColor, initials: avatarInitials, photoUrl },
     });
     updateHeroDisplay({
       fullName,
       email,
-      avatar: { color: avatarColor, initials: avatarInitials },
+      avatar: { color: avatarColor, initials: avatarInitials, photoUrl },
     });
 
     showToast('Perfil actualizado correctamente', 'success');
@@ -266,6 +366,20 @@ async function saveProfile(event) {
     btn.disabled = false;
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
+}
+
+/**
+ * Converts a File to base64 string.
+ * @param {File} file - The file to convert.
+ * @returns {Promise<string>} Base64 data URL.
+ */
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
 // Change password - called from change password modal

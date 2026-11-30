@@ -10,11 +10,13 @@ class HeroAvatarEditor {
    * Creates a new HeroAvatarEditor instance.
    */
   constructor() {
-    this.editor = document.getElementById('profile-avatar-editor');
-    this.avatarEl = document.getElementById('profile-avatar-3d');
+    this.editor = document.getElementById('profile-avatar'); // Clickable avatar on profile screen
+    this.avatarEl = document.getElementById('profile-avatar'); // Avatar element on profile screen
+    this.avatarImgEl = document.getElementById('profile-avatar-img');
+    this.avatarInitialsEl = document.getElementById('profile-avatar-initials');
     this.colorInput = document.getElementById('edit-avatar-color');
     this.initialsInput = document.getElementById('edit-avatar-initials');
-    this.saveBtn = document.querySelector('#edit-profile-form .btn-droplet');
+    this.saveBtn = document.querySelector('#edit-profile-form button[type="submit"]');
 
     this.currentColor = '#4adecd';
     this.currentInitials = '';
@@ -147,12 +149,17 @@ class HeroAvatarEditor {
   updateAvatarDisplay() {
     if (!this.avatarEl) return;
 
-    // Update the 3D avatar display (or 2D fallback)
+    // Hide image, show initials with gradient background
+    if (this.avatarImgEl) this.avatarImgEl.style.display = 'none';
+    if (this.avatarInitialsEl) {
+      this.avatarInitialsEl.style.display = 'block';
+      this.avatarInitialsEl.textContent = this.currentInitials || this.getInitialsFromName();
+      this.avatarInitialsEl.style.fontSize = this.currentInitials
+        ? 'clamp(24px, 4vw, 36px)'
+        : 'clamp(18px, 3vw, 28px)';
+    }
+    
     this.avatarEl.style.background = `linear-gradient(135deg, ${this.currentColor}, ${this.adjustColor(this.currentColor, -30)})`;
-    this.avatarEl.textContent = this.currentInitials || this.getInitialsFromName();
-    this.avatarEl.style.fontSize = this.currentInitials
-      ? 'clamp(24px, 4vw, 36px)'
-      : 'clamp(18px, 3vw, 28px)';
   }
 
   /**

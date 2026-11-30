@@ -1,0 +1,1073 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<button id=\"seeAllBtn\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#seeAllBtn",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<button id=\"startBtn\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#startBtn",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"loginCard\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#loginCard",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"loginCard\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"routinesSection\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#routinesSection",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"routinesSection\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"exercisesSection\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#exercisesSection",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"exercisesSection\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"progressSection\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#progressSection",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\caedu\\Desktop\\EntrenaTuSer-github\\hyperframes-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"progressSection\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 13,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 2.5,
+        "selector": "#title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 657.41,
+          "top": 463.5,
+          "right": 1262.59,
+          "bottom": 584.5,
+          "width": 605.18,
+          "height": 121
+        },
+        "containerSelector": "#loginForm > div:nth-of-type(2) > label:nth-of-type(1)",
+        "text": "Entrena Tu Ser",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "15",
+          "data-track-index": "0"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 657.41,
+          "y": 463.5,
+          "width": 605.18,
+          "height": 121
+        },
+        "firstSeen": 1.625,
+        "lastSeen": 15,
+        "occurrences": 113,
+        "heldMs": 13375,
+        "times": [
+          1.625,
+          1.75,
+          1.875,
+          2,
+          2.125,
+          2.25,
+          2.375,
+          2.5,
+          2.625,
+          2.75,
+          2.875,
+          3,
+          3.125,
+          3.25,
+          3.375,
+          3.5,
+          3.625,
+          3.75,
+          3.875,
+          4,
+          4.125,
+          4.167,
+          4.25,
+          4.375,
+          4.5,
+          4.625,
+          4.75,
+          4.875,
+          5,
+          5.125,
+          5.25,
+          5.375,
+          5.5,
+          5.625,
+          5.75,
+          5.833,
+          5.875,
+          6,
+          6.125,
+          6.25,
+          6.375,
+          6.5,
+          6.625,
+          6.75,
+          6.875,
+          7,
+          7.125,
+          7.25,
+          7.375,
+          7.5,
+          7.625,
+          7.75,
+          7.875,
+          8,
+          8.125,
+          8.25,
+          8.375,
+          8.5,
+          8.625,
+          8.75,
+          8.875,
+          9,
+          9.125,
+          9.167,
+          9.25,
+          9.375,
+          9.5,
+          9.625,
+          9.75,
+          9.875,
+          10,
+          10.125,
+          10.25,
+          10.375,
+          10.5,
+          10.625,
+          10.75,
+          10.833,
+          10.875,
+          11,
+          11.125,
+          11.25,
+          11.375,
+          11.5,
+          11.625,
+          11.75,
+          11.875,
+          12,
+          12.125,
+          12.25,
+          12.375,
+          12.5,
+          12.625,
+          12.75,
+          12.875,
+          13,
+          13.125,
+          13.25,
+          13.375,
+          13.5,
+          13.625,
+          13.75,
+          13.875,
+          14,
+          14.125,
+          14.167,
+          14.25,
+          14.375,
+          14.5,
+          14.625,
+          14.75,
+          14.875,
+          15
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 657.41,
+          "top": 463.5,
+          "right": 1262.59,
+          "bottom": 584.5,
+          "width": 605.19,
+          "height": 121
+        },
+        "containerSelector": "#routinesSection",
+        "text": "Entrena Tu Ser",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.78,
+        "lifetime": {
+          "start": 0,
+          "end": 15
+        },
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "15",
+          "data-track-index": "0"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 657.41,
+          "y": 463.5,
+          "width": 605.19,
+          "height": 121
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#loginCard > h2:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 427.5,
+          "right": 889.58,
+          "bottom": 457.5,
+          "width": 146.58,
+          "height": 30
+        },
+        "containerSelector": "#routinesSection",
+        "text": "Iniciar Sesión",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 1.5,
+          "end": 11.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 427.5,
+          "width": 146.58,
+          "height": 30
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#loginForm > div:nth-of-type(1) > label:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 457.5,
+          "right": 875.05,
+          "bottom": 477.5,
+          "width": 132.05,
+          "height": 20
+        },
+        "containerSelector": "#routinesSection",
+        "text": "Correo electrónico",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 1.5,
+          "end": 11.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 457.5,
+          "width": 132.05,
+          "height": 20
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#loginForm > div:nth-of-type(2) > label:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 478.5,
+          "right": 826.36,
+          "bottom": 498.5,
+          "width": 83.36,
+          "height": 20
+        },
+        "containerSelector": "#routinesSection",
+        "text": "Contraseña",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 1.5,
+          "end": 11.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 478.5,
+          "width": 83.36,
+          "height": 20
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#loginBtn",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 791,
+          "top": 531.5,
+          "right": 873.47,
+          "bottom": 562.5,
+          "width": 82.47,
+          "height": 31
+        },
+        "containerSelector": "#routinesSection",
+        "text": "Entrar",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 1.5,
+          "end": 11.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 791,
+          "y": 531.5,
+          "width": 82.47,
+          "height": 31
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.167,
+        "selector": "#registerLink",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 841.73,
+          "top": 620.5,
+          "right": 1078.25,
+          "bottom": 643.5,
+          "width": 236.52,
+          "height": 23
+        },
+        "containerSelector": "#routinesSection",
+        "text": "¿No tienes cuenta? Regístrate",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 1.5,
+          "end": 11.5
+        },
+        "dataAttributes": {
+          "data-hf-svg-reference-aliases": "[{\"name\":\"href\",\"localName\":\"href\",\"namespaceURI\":null,\"before\":\"#\",\"after\":\"#\"}]"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 841.73,
+          "y": 620.5,
+          "width": 236.52,
+          "height": 23
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 9.167,
+        "selector": "ul.feature-list > li:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 435,
+          "right": 987.28,
+          "bottom": 465,
+          "width": 244.28,
+          "height": 30
+        },
+        "containerSelector": "#exercisesSection",
+        "text": "Rutinas personalizadas",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "lifetime": {
+          "start": 4,
+          "end": 12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 435,
+          "width": 244.28,
+          "height": 30
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 9.167,
+        "selector": "ul.feature-list > li:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 490,
+          "right": 997.81,
+          "bottom": 520,
+          "width": 254.81,
+          "height": 30
+        },
+        "containerSelector": "#exercisesSection",
+        "text": "Progreso en tiempo real",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 4,
+          "end": 12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 490,
+          "width": 254.81,
+          "height": 30
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 9.167,
+        "selector": "ul.feature-list > li:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 545,
+          "right": 986.08,
+          "bottom": 575,
+          "width": 243.08,
+          "height": 30
+        },
+        "containerSelector": "#exercisesSection",
+        "text": "Estadísticas detalladas",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 4,
+          "end": 12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 545,
+          "width": 243.08,
+          "height": 30
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12.5,
+        "selector": "#exercisesSection > h2:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 467,
+          "right": 848.53,
+          "bottom": 497,
+          "width": 105.53,
+          "height": 30
+        },
+        "containerSelector": "#progressSection",
+        "text": "Ejercicios",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 9,
+          "end": 15
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 467,
+          "width": 105.53,
+          "height": 30
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12.5,
+        "selector": "#exercisesSection > p:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 743,
+          "top": 497,
+          "right": 1011.52,
+          "bottom": 517,
+          "width": 268.52,
+          "height": 20
+        },
+        "containerSelector": "#progressSection",
+        "text": "Selecciona tu ejercicio y sigue la rutina",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 9,
+          "end": 15
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 497,
+          "width": 268.52,
+          "height": 20
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12.5,
+        "selector": "#startBtn",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 791,
+          "top": 549,
+          "right": 907.72,
+          "bottom": 580,
+          "width": 116.72,
+          "height": 31
+        },
+        "containerSelector": "#progressSection",
+        "text": "Empezar",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 9,
+          "end": 15
+        },
+        "dataAttributes": {
+          "data-start": "9",
+          "data-duration": "6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 791,
+          "y": 549,
+          "width": 116.72,
+          "height": 31
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#seeAllBtn",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 793,
+          "top": 645,
+          "right": 919.06,
+          "bottom": 676,
+          "width": 126.06,
+          "height": 31
+        },
+        "containerSelector": "#exercisesSection",
+        "text": "Ver todas",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 4,
+          "end": 12
+        },
+        "dataAttributes": {
+          "data-start": "4",
+          "data-duration": "8"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 793,
+          "y": 645,
+          "width": 126.06,
+          "height": 31
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      }
+    ],
+    "duration": 15,
+    "samples": [
+      0.833,
+      2.5,
+      4.167,
+      5.833,
+      7.5,
+      9.167,
+      10.833,
+      12.5,
+      14.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 14,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.833,
+      4.167,
+      7.5,
+      10.833,
+      14.167
+    ],
+    "checked": 43,
+    "passed": 43
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 12 text elements stay under it for 0.5 s or more, the smallest \"Correo electrónico\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Correo electrónico",
+        "selector": "#loginForm > div:nth-of-type(1) > label:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 743,
+          "y": 470.09,
+          "width": 132.05,
+          "height": 20
+        },
+        "time": 1.75,
+        "times": [
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          4.25,
+          4.25,
+          4.25,
+          4.25,
+          9.25,
+          9.25,
+          12.25,
+          12.25
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 9.75,
+        "elements": [
+          {
+            "selector": "#loginForm > div:nth-of-type(1) > label:nth-of-type(1)",
+            "text": "Correo electrónico",
+            "fontPx": 16,
+            "time": 1.75,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#loginForm > div:nth-of-type(2) > label:nth-of-type(1)",
+            "text": "Contraseña",
+            "fontPx": 16,
+            "time": 1.75,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#exercisesSection > p:nth-of-type(1)",
+            "text": "Selecciona tu ejercicio y sigue la rutina",
+            "fontPx": 16,
+            "time": 9.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#progressSection > p:nth-of-type(1)",
+            "text": "Lleva el control de tus logros",
+            "fontPx": 16,
+            "time": 12.25,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#registerLink",
+            "text": "¿No tienes cuenta? Regístrate",
+            "fontPx": 18,
+            "time": 1.75,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#loginCard > h2:nth-of-type(1)",
+            "text": "Iniciar Sesión",
+            "fontPx": 24,
+            "time": 1.75,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#routinesSection > h2:nth-of-type(1)",
+            "text": "Mis Rutinas",
+            "fontPx": 24,
+            "time": 4.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "ul.feature-list > li:nth-of-type(1)",
+            "text": "Rutinas personalizadas",
+            "fontPx": 24,
+            "time": 4.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "ul.feature-list > li:nth-of-type(2)",
+            "text": "Progreso en tiempo real",
+            "fontPx": 24,
+            "time": 4.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "ul.feature-list > li:nth-of-type(3)",
+            "text": "Estadísticas detalladas",
+            "fontPx": 24,
+            "time": 4.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#exercisesSection > h2:nth-of-type(1)",
+            "text": "Ejercicios",
+            "fontPx": 24,
+            "time": 9.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#progressSection > h2:nth-of-type(1)",
+            "text": "Progreso",
+            "fontPx": 24,
+            "time": 12.25,
+            "seconds": 2.75
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.25 s (4.75–9.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 4.75,
+        "seconds": 4.25,
+        "floorSeconds": 3,
+        "until": 9
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 120
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
