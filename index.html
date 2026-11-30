@@ -23,6 +23,18 @@
   <!-- Leaflet JS (from CDN for map screen) -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
+  <!-- Import Map for bare imports (ES modules without bundler) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "chart.js/auto": "https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js",
+      "lucide": "https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/index.esm.js",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js"
+    }
+  }
+  </script>
+
   <!-- Vite will inject the actual CSS and JS -->
 </head>
 <body>
@@ -1139,44 +1151,6 @@
           </button>
         </div>
       </form>
-    </section>
-  </aside>
-
-  <!-- Accessibility widget (Ebru Paper-Clips) -->
-  <aside id="accessibility-widget" class="accessibility-widget" aria-label="Opciones de accesibilidad">
-    <button id="accessibility-toggle" class="accessibility-toggle" type="button"
-      aria-label="Abrir opciones de accesibilidad" aria-expanded="false">
-      <i data-lucide="accessibility"></i>
-    </button>
-    <section id="accessibility-panel" class="accessibility-panel hidden" aria-label="Configuración de accesibilidad">
-      <header class="accessibility-header">
-        <strong>Accesibilidad</strong>
-        <button id="accessibility-close" class="accessibility-close" type="button" aria-label="Cerrar opciones de accesibilidad">
-          <i data-lucide="x"></i>
-        </button>
-      </header>
-      <div class="accessibility-options">
-        <div class="accessibility-text-size">
-          <label>Tamaño del texto</label>
-          <div class="text-size-controls">
-            <button type="button" class="text-size-btn" data-font-action="decrease" aria-label="Reducir tamaño del texto">A-</button>
-            <button type="button" class="text-size-btn" data-font-action="reset" aria-label="Restablecer tamaño del texto">A</button>
-            <button type="button" class="text-size-btn" data-font-action="increase" aria-label="Aumentar tamaño del texto">A+</button>
-          </div>
-        </div>
-        <button type="button" class="accessibility-btn" data-accessibility-action="darkmode" aria-pressed="false">
-          <i data-lucide="moon"></i><span>Modo Oscuro</span>
-        </button>
-        <button type="button" class="accessibility-btn" data-accessibility-action="contrast" aria-pressed="false">
-          <i data-lucide="contrast"></i><span>Alto Contraste</span>
-        </button>
-        <button type="button" class="accessibility-btn" data-accessibility-action="motion" aria-pressed="false">
-          <i data-lucide="pause-circle"></i><span>Reducir Animaciones</span>
-        </button>
-        <button type="button" class="accessibility-reset" data-accessibility-action="reset">
-          Restablecer opciones
-        </button>
-      </div>
     </section>
   </aside>
 
