@@ -52,16 +52,16 @@ window.apiRequest = async function apiRequest(endpoint, options = {}) {
  * @param {Object} prefs - User preferences from profile API.
  * @param {boolean} prefs.highContrast - High contrast mode.
  * @param {boolean} prefs.reducedMotion - Reduced motion mode.
- * @param {boolean} prefs.grayscale - Grayscale mode.
  * @param {string} prefs.theme - 'light' or 'dark'.
  * @param {string} prefs.fontSize - 'small', 'normal', 'large', or 'xlarge'.
+ * @param {boolean} [prefs.grayscale] - Grayscale mode (from backend, not shown in Profile UI).
  */
 function applyPreferencesToUI(prefs) {
   // Convert profile.js format to accessibility.js format
   const accessibilityPrefs = {
     contrast: prefs.highContrast,
     motion: prefs.reducedMotion,
-    grayscale: prefs.grayscale,
+    grayscale: prefs.grayscale || false,
     darkmode: prefs.theme === 'dark',
     fontSize: prefs.fontSize,
   };
@@ -252,7 +252,6 @@ async function loadProfile() {
     if (profile.preferences) {
       document.getElementById('pref-high-contrast').checked = profile.preferences.highContrast;
       document.getElementById('pref-reduced-motion').checked = profile.preferences.reducedMotion;
-      document.getElementById('pref-grayscale').checked = profile.preferences.grayscale;
       document.getElementById('pref-dark-mode').checked = profile.preferences.theme === 'dark';
       document.getElementById('pref-font-size').value = profile.preferences.fontSize;
 
@@ -448,7 +447,6 @@ async function savePreferences() {
     FontSize: document.getElementById('pref-font-size').value,
     HighContrast: document.getElementById('pref-high-contrast').checked,
     ReducedMotion: document.getElementById('pref-reduced-motion').checked,
-    Grayscale: document.getElementById('pref-grayscale').checked,
   };
 
   try {
@@ -461,7 +459,7 @@ async function savePreferences() {
     const accessibilityPrefs = {
       contrast: prefs.HighContrast,
       motion: prefs.ReducedMotion,
-      grayscale: prefs.Grayscale,
+      grayscale: false,
       darkmode: prefs.Theme === 'dark',
       fontSize: prefs.FontSize,
     };
@@ -694,16 +692,19 @@ function initProfilePage() {
   prefElements.forEach(el => {
     el.addEventListener('change', async () => {
       await savePreferences();
-      // Also trigger accessibility.js update
+      // Also trigger accessibility.js update AND save to localStorage
       if (typeof window.applyAccessibilityPreferences === 'function') {
         const prefs = {
           contrast: document.getElementById('pref-high-contrast').checked,
           motion: document.getElementById('pref-reduced-motion').checked,
-          grayscale: document.getElementById('pref-grayscale').checked,
+          grayscale: false,
           darkmode: document.getElementById('pref-dark-mode').checked,
           fontSize: document.getElementById('pref-font-size').value,
         };
         window.applyAccessibilityPreferences(prefs);
+        if (typeof window.saveAccessibilityPreferences === 'function') {
+          await window.saveAccessibilityPreferences(prefs);
+        }
       }
       // Show save status
       const statusEl = document.getElementById('pref-save-status');

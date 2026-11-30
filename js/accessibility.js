@@ -164,7 +164,6 @@ function applyAccessibilityPreferences(preferences) {
     'pref-dark-mode': preferences.darkmode,
     'pref-high-contrast': preferences.contrast,
     'pref-reduced-motion': preferences.motion,
-    'pref-grayscale': preferences.grayscale,
   };
   Object.entries(profileToggles).forEach(([id, checked]) => {
     const input = document.getElementById(id);
