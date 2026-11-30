@@ -81,6 +81,7 @@ window.onYouTubeIframeAPIReady = function () {
 // Initialize exercises module after DOM is ready
 function initExercises() {
   exerciseList = document.getElementById('exercise-list');
+  exerciseListActive = document.getElementById('exercise-list-active');
   selectedExercisePanel = document.getElementById('selected-exercise-panel');
   selectedExerciseTitle = document.getElementById('selected-exercise-title');
   selectedExerciseDescription = document.getElementById('selected-exercise-description');
@@ -111,7 +112,12 @@ if (document.readyState === 'loading') {
 }
 
 function renderExercises(exercises, routineExerciseIds = null, routineExercises = null) {
-  const listEl = document.getElementById('exercise-list');
+  // Render to both lists: initial (exercise-list) and active state (exercise-list-active)
+  renderExercisesToList(document.getElementById('exercise-list'), exercises, routineExerciseIds, routineExercises);
+  renderExercisesToList(document.getElementById('exercise-list-active'), exercises, routineExerciseIds, routineExercises);
+}
+
+function renderExercisesToList(listEl, exercises, routineExerciseIds = null, routineExercises = null) {
   const emptyEl = document.getElementById('exercise-empty-state');
   const loadingEl = listEl?.querySelector('.skeleton');
   
@@ -324,9 +330,25 @@ function selectExercise(exercise, selectedCard) {
   const exerciseIndex = window.trainingExercises.findIndex((item) => item.id === exercise.id);
   window.trainingExerciseIndex = exerciseIndex >= 0 ? exerciseIndex : 0;
 
-  // Update selected card
+  // Switch from selection state to active state (split layout)
+  const selectionState = document.getElementById('exercise-selection-state');
+  const activeState = document.getElementById('exercise-active-state');
+  
+  if (selectionState) {
+    selectionState.classList.remove('active');
+    selectionState.classList.add('hidden');
+  }
+  if (activeState) {
+    activeState.classList.remove('hidden');
+    activeState.classList.add('active');
+  }
+
+  // Update selected card in BOTH lists
   document.querySelectorAll('.exercise-card').forEach((card) => card.classList.remove('selected'));
   selectedCard.classList.add('selected');
+  // Also select in the active list
+  const activeCard = document.getElementById('exercise-list-active')?.querySelector(`[data-exercise-id="${exercise.id}"]`);
+  if (activeCard) activeCard.classList.add('selected');
 
   // Update video panel
   const videoTitle = document.getElementById('selected-exercise-title');
@@ -334,15 +356,9 @@ function selectExercise(exercise, selectedCard) {
   if (videoTitle) videoTitle.textContent = `Video: ${exercise.name}`;
   if (videoDesc) videoDesc.textContent = `${exercise.description}. Observa la postura y repite el ejercicio con movimientos controlados.`;
 
-  // Show video panel, hide placeholder
+  // Show video panel
   const panel = document.getElementById('selected-exercise-panel');
-  const placeholder = document.getElementById('video-placeholder');
-  const controls = document.getElementById('training-controls');
-  
-  if (panel) panel.style.display = 'flex';
-  if (placeholder) placeholder.style.display = 'none';
-  if (controls) controls.style.display = 'block';
-  
+  if (panel) panel.classList.remove('hidden');
   exerciseVideo.loop = true;
 
   // Preferir el video de YouTube del ejercicio si existe; si no, usar video_url de la API
@@ -408,14 +424,18 @@ function closeSelectedExercise() {
   }
   exerciseVideo.classList.remove('hidden');
   
-  // Hide video panel and controls, show placeholder
-  const panel = document.getElementById('selected-exercise-panel');
-  const placeholder = document.getElementById('video-placeholder');
-  const controls = document.getElementById('training-controls');
+  // Switch from active state back to selection state
+  const selectionState = document.getElementById('exercise-selection-state');
+  const activeState = document.getElementById('exercise-active-state');
   
-  if (panel) panel.style.display = 'none';
-  if (placeholder) placeholder.style.display = 'flex';
-  if (controls) controls.style.display = 'none';
+  if (activeState) {
+    activeState.classList.remove('active');
+    activeState.classList.add('hidden');
+  }
+  if (selectionState) {
+    selectionState.classList.remove('hidden');
+    selectionState.classList.add('active');
+  }
   
   document.querySelectorAll('.exercise-card').forEach((card) => card.classList.remove('selected'));
   window.selectedExercise = null;
