@@ -1,5 +1,6 @@
 // Cache DOM elements - will be populated after DOM is ready
 let exerciseList = null;
+let exerciseListActive = null;
 let selectedExercisePanel = null;
 let selectedExerciseTitle = null;
 let selectedExerciseDescription = null;
