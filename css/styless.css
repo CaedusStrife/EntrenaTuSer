@@ -2877,6 +2877,140 @@ p { color: var(--ink-muted); }
 .chatbot-input button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 /* ==========================================================================
+   ACCESSIBILITY PANEL — Ebru Paper-Clips
+   ========================================================================== */
+
+/* --- Toggle Button (Ebru Paper-Clip) --- */
+.accessibility-toggle {
+  position: fixed;
+  bottom: 100px;
+  left: var(--space-lg);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pigment-sienna), var(--pigment-amber));
+  border: none;
+  box-shadow: 0 8px 24px rgba(166, 124, 82, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: var(--z-sticky);
+  transition: all var(--transition-base);
+  color: white;
+}
+.accessibility-toggle:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(166, 124, 82, 0.5); }
+.accessibility-toggle svg { width: 24px; height: 24px; }
+
+/* --- Panel (Ebru Paper-Sheet) --- */
+.accessibility-panel {
+  position: fixed;
+  bottom: 100px;
+  left: var(--space-lg);
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--fiber);
+  box-shadow: 0 24px 48px var(--lift-shadow-hover);
+  padding: var(--space-lg);
+  z-index: var(--z-modal);
+  animation: slideUp var(--transition-base);
+  position: relative;
+}
+/* Ebru wash background */
+.accessibility-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 50% 50%, rgba(166, 124, 82, 0.05) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 70%, rgba(212, 197, 185, 0.03) 0%, transparent 50%);
+}
+.accessibility-panel > * { position: relative; z-index: 1; }
+.accessibility-panel.hidden { display: none; }
+
+/* --- Header --- */
+.accessibility-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-lg); }
+.accessibility-title { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+.accessibility-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--fiber); background: var(--paper); display: flex; align-items: center; justify-content: center; color: var(--ink-muted); cursor: pointer; transition: all var(--transition-fast); }
+.accessibility-close:hover { color: var(--error); border-color: var(--error); }
+
+/* --- Options --- */
+.accessibility-options { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+/* Text size controls */
+.accessibility-text-size {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.accessibility-text-size label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+}
+.accessibility-text-size .text-size-controls {
+  display: flex;
+  gap: var(--space-xs);
+}
+.text-size-btn {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--water);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.text-size-btn:hover { background: var(--paper); border-color: var(--pigment-sage); box-shadow: 0 4px 12px var(--lift-shadow); }
+.text-size-btn.active { background: rgba(141, 163, 153, 0.12); border-color: var(--pigment-sage); color: var(--pigment-sage); }
+
+/* Accessibility option buttons */
+.accessibility-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--water);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  width: 100%;
+}
+.accessibility-btn:hover { background: var(--paper); border-color: var(--pigment-sage); box-shadow: 0 4px 12px var(--lift-shadow); }
+.accessibility-btn.active { background: rgba(141, 163, 153, 0.12); border-color: var(--pigment-sage); color: var(--pigment-sage); }
+.accessibility-btn svg { width: 20px; height: 20px; color: var(--pigment-sage); flex-shrink: 0; }
+
+/* Reset button */
+.accessibility-reset {
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 1px dashed var(--ink-light);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.accessibility-reset:hover { border-color: var(--error); color: var(--error); }
+
+/* ==========================================================================
    LEGAL MODALS
    ========================================================================== */
 

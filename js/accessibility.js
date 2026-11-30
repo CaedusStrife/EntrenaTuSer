@@ -1,6 +1,11 @@
 const accessibilityStorageKey = 'entrena-accessibility';
 // Use window.API_BASE_URL set by api-config.js
 
+// Cache DOM elements - will be populated after DOM is ready
+let accessibilityToggle = null;
+let accessibilityPanel = null;
+let accessibilityClose = null;
+
 /**
  * Checks if the user is logged in.
  * @returns {boolean} True if auth token exists in localStorage.
@@ -169,8 +174,98 @@ function applyAccessibilityPreferences(preferences) {
   if (fontSizeSelect) fontSizeSelect.value = preferences.fontSize || 'normal';
 }
 
-// Initialize accessibility preferences after DOM is ready
-export function initAccessibility() {
+/**
+ * Opens or closes the accessibility panel.
+ * @param {boolean} isOpen - Whether to open the panel.
+ */
+function setAccessibilityOpen(isOpen) {
+  accessibilityPanel.classList.toggle('hidden', !isOpen);
+  accessibilityToggle.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) accessibilityClose.focus();
+}
+
+/**
+ * Updates the font size preference.
+ * @param {string} action - The action: 'increase', 'decrease', or 'reset'.
+ */
+async function updateFontSize(action) {
+  const preferences = getLocalPreferences();
+  const current = preferences.fontSize || 'normal';
+
+  // Define font size levels for more granular control
+  const fontSizes = ['small', 'normal', 'large', 'xlarge'];
+  const currentIndex = fontSizes.indexOf(current);
+
+  let nextIndex;
+  if (action === 'reset') {
+    nextIndex = 1; // 'normal'
+  } else if (action === 'increase') {
+    nextIndex = Math.min(currentIndex + 1, fontSizes.length - 1);
+  } else if (action === 'decrease') {
+    nextIndex = Math.max(currentIndex - 1, 0);
+  } else {
+    nextIndex = currentIndex;
+  }
+
+  preferences.fontSize = fontSizes[nextIndex];
+  await saveAccessibilityPreferences(preferences);
+  applyAccessibilityPreferences(preferences);
+}
+
+// Initialize accessibility widget after DOM is ready
+function initAccessibility() {
+  accessibilityToggle = document.getElementById('accessibility-toggle');
+  accessibilityPanel = document.getElementById('accessibility-panel');
+  accessibilityClose = document.getElementById('accessibility-close');
+
+  // Null checks for accessibility toggle elements
+  if (accessibilityToggle && accessibilityPanel) {
+    accessibilityToggle.addEventListener('click', () => {
+      setAccessibilityOpen(accessibilityPanel.classList.contains('hidden'));
+    });
+  }
+
+  if (accessibilityClose) {
+    accessibilityClose.addEventListener('click', () => setAccessibilityOpen(false));
+  }
+
+  document.querySelectorAll('[data-font-action]').forEach(button => {
+    button.addEventListener('click', () => updateFontSize(button.dataset.fontAction));
+  });
+
+  document.querySelectorAll('[data-accessibility-action]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const action = button.dataset.accessibilityAction;
+      if (action === 'reset') {
+        localStorage.removeItem(accessibilityStorageKey);
+        if (isLoggedIn()) {
+          // Reset backend preferences to defaults
+          await fetch(`${window.API_BASE_URL}/api/user/preferences`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${getAuthToken()}`,
+            },
+            body: JSON.stringify({
+              Theme: 'light',
+              FontSize: 'normal',
+              HighContrast: false,
+              ReducedMotion: false,
+              Grayscale: false,
+            }),
+          });
+        }
+        applyAccessibilityPreferences({});
+        return;
+      }
+
+      const preferences = getLocalPreferences();
+      preferences[action] = !preferences[action];
+      await saveAccessibilityPreferences(preferences);
+      applyAccessibilityPreferences(preferences);
+    });
+  });
+
   // Initialize: load preferences (from backend if logged in, else localStorage)
   loadAccessibilityPreferences().then(applyAccessibilityPreferences);
 }
@@ -186,6 +281,13 @@ window.addEventListener('storage', e => {
     applyAccessibilityPreferences(getLocalPreferences());
   }
 });
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAccessibility);
+} else {
+  initAccessibility();
+}
 
 // Export for global access (used by profile.js)
 window.loadAccessibilityPreferences = loadAccessibilityPreferences;
