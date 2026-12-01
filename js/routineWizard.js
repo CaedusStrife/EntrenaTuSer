@@ -155,6 +155,8 @@ class RoutineWizard {
         this.animateTrailDrops();
 
         this.wizardPrev.disabled = this.currentStep === 1;
+        // Hide "Siguiente" on last step, show on steps 1 and 2
+        this.wizardNext.classList.toggle('hidden', this.currentStep === this.maxSteps);
         this.wizardNext.disabled = this.currentStep === this.maxSteps;
         this.wizardSubmit.classList.toggle('hidden', this.currentStep !== this.maxSteps);
     }
