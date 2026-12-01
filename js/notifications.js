@@ -146,3 +146,4 @@
       if (document.body.contains(overlay)) close();
     }, 5000);
   };
+})();
