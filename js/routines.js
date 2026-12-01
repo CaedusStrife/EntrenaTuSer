@@ -495,7 +495,8 @@ async function startRoutine(routineId) {
     const routineExercises = data.exercises.map(ex => ({ exerciseId: ex.exerciseId, order: ex.order }));
     
     // Switch to workout screen and initialize with routine exercises
-    const workoutBtn = document.querySelector('.sidebar-menu .nav-btn[onclick*="screen-workout"]');
+    // Selector compatible with both .main-navigation and legacy .bottom-nav
+    const workoutBtn = document.querySelector('.main-navigation .nav-item[data-screen="workout"], .bottom-nav .nav-item[data-screen="workout"]');
     if (workoutBtn) {
       window.switchTab('screen-workout', workoutBtn);
     } else {
