@@ -10,21 +10,29 @@ import '../css/utilities.css';
 
 // Import Lucide icons with fallback handling
 let lucideCreateIcons = null;
+let lucideIcons = null;
 try {
   const lucideModule = await import('lucide');
   lucideCreateIcons = lucideModule.createIcons;
+  lucideIcons = lucideModule.icons;
 } catch (e) {
   console.warn('Lucide ES module import failed, will retry on DOM ready:', e);
 }
 
 // Make createIcons globally available for other modules that dynamically add icons
-window.createIcons = lucideCreateIcons;
+// Wrap to auto-pass the required icons object in production bundle
+window.createIcons = function(options) {
+  if (typeof lucideCreateIcons === 'function' && lucideIcons) {
+    return lucideCreateIcons(options || { icons: lucideIcons });
+  }
+  console.warn('Lucide not ready: createIcons called before initialization');
+};
 
 // Global re-initialization function for dynamic content
 window.initLucideIcons = function() {
-  if (typeof lucideCreateIcons === 'function') {
+  if (typeof lucideCreateIcons === 'function' && lucideIcons) {
     try {
-      lucideCreateIcons();
+      lucideCreateIcons({ icons: lucideIcons });
     } catch (e) {
       console.error('Error re-initializing Lucide icons:', e);
     }
@@ -32,8 +40,9 @@ window.initLucideIcons = function() {
     // Fallback: try to import dynamically
     import('lucide').then(module => {
       lucideCreateIcons = module.createIcons;
+      lucideIcons = module.icons;
       window.createIcons = lucideCreateIcons;
-      try { lucideCreateIcons(); } catch (err) { console.error('Lucide dynamic import failed:', err); }
+      try { lucideCreateIcons({ icons: lucideIcons }); } catch (err) { console.error('Lucide dynamic import failed:', err); }
     }).catch(err => console.error('Lucide dynamic import failed:', err));
   }
 };
