@@ -232,13 +232,30 @@ class RoutineWizard {
         return true;
     }
 
-    handleFormSubmit(event) {
+    async handleFormSubmit(event) {
         event.preventDefault();
         if (this.currentStep === 3) {
-            console.log('Routine saved successfully:', this.routineData);
-            // TODO: API call to save routine
-            alert('Rutina guardada exitosamente (Simulado).');
-            this.closeModal();
+            // Validate exercises are selected
+            if (this.routineData.exercises.length === 0) {
+                showToast('Añade al menos un ejercicio a la rutina', 'error');
+                return;
+            }
+
+            // Call the actual save function from routines.js
+            if (typeof window.saveRoutineFromWizard === 'function') {
+                const saved = await window.saveRoutineFromWizard(this.routineData);
+                if (saved) {
+                    showToast(this.routineData.id ? 'Rutina actualizada' : 'Rutina creada', 'success');
+                    this.closeModal();
+                    // Refresh routines list
+                    if (typeof window.loadRoutines === 'function') {
+                        window.loadRoutines();
+                    }
+                }
+            } else {
+                console.error('saveRoutineFromWizard not available');
+                showToast('Error al guardar: función no disponible', 'error');
+            }
         }
     }
 
