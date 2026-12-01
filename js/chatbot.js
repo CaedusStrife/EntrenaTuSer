@@ -237,7 +237,7 @@ async function askAI(message) {
     return fallbackReply(message);
   }
 
-  const apiUrl = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash-latest:streamGenerateContent?key=${window.GEMINI_API_KEY}`;
+  const apiUrl = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:streamGenerateContent?key=${window.GEMINI_API_KEY}`;
   
   const requestBody = {
     contents: [
