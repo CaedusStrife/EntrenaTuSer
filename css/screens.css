@@ -706,6 +706,14 @@
 .btn-droplet:active:not(:disabled) { transform: scale(0.98); }
 .btn-droplet.submitting { opacity: 0.8; cursor: wait; }
 
+/* Forzar consistencia en botones de formularios de autenticación */
+.auth-form .btn-primary,
+.auth-form .btn-droplet {
+    background-color: var(--pigment-sage) !important;
+    color: white !important;
+    box-shadow: 0 10px 20px rgba(141, 163, 153, 0.3) !important;
+}
+
 /* ==========================================================================
    APP LAYOUT - Bottom Navigation
    ========================================================================== */

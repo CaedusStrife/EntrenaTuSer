@@ -58,8 +58,12 @@ function closeLegalModal(modalId) {
 
 // Initialize main module when DOM is ready
 function initMain() {
-  // Initialize Lucide icons
-  createIcons({ icons });
+  // Initialize Lucide icons AFTER DOM load and imports are processed
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons({ icons });
+  } else {
+    console.warn("Lucide library not found globally. Icons may not render.");
+  }
 
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
