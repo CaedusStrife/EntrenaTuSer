@@ -678,6 +678,7 @@ window.confirmDeleteRoutine = confirmDeleteRoutine;
 window.loadExercisesForWizard = loadExercisesForWizard;
 window.renderExerciseSelector = renderExerciseSelector;
 window.toggleExerciseSelection = toggleExerciseSelection;
+window.saveRoutineFromWizard = saveRoutineFromWizard;
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
