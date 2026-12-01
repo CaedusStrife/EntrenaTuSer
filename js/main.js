@@ -8,6 +8,12 @@ import '../css/components.css';
 import '../css/screens.css';
 import '../css/utilities.css';
 
+// Import Lucide icons
+import { createIcons } from 'lucide';
+
+// Make createIcons globally available for other modules that dynamically add icons
+window.createIcons = createIcons;
+
 // Import Chart.js and register globally for modules that expect it (dashboard-chart, progressCharts)
 import Chart from 'chart.js/auto';
 window.Chart = Chart;
@@ -58,11 +64,11 @@ function closeLegalModal(modalId) {
 
 // Initialize main module when DOM is ready
 function initMain() {
-  // Initialize Lucide icons AFTER DOM load and imports are processed
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons({ icons });
-  } else {
-    console.warn("Lucide library not found globally. Icons may not render.");
+  // Initialize Lucide icons AFTER DOM load
+  try {
+    createIcons();
+  } catch (e) {
+    console.error("Error initializing Lucide icons:", e);
   }
 
   // Close on Escape key
