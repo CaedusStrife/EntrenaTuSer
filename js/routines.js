@@ -494,6 +494,10 @@ async function startRoutine(routineId) {
     const routineExerciseIds = data.exercises.map(ex => ex.exerciseId);
     const routineExercises = data.exercises.map(ex => ({ exerciseId: ex.exerciseId, order: ex.order }));
     
+    // Store for navigation.js switchTab to read before state machine initializes
+    window.pendingRoutineExerciseIds = routineExerciseIds;
+    window.pendingRoutineExercises = routineExercises;
+    
     // Switch to workout screen and initialize with routine exercises
     // Selector compatible with both .main-navigation and legacy .bottom-nav
     const workoutBtn = document.querySelector('.main-navigation .nav-item[data-screen="workout"], .bottom-nav .nav-item[data-screen="workout"]');
