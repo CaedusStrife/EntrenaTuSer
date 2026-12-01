@@ -89,16 +89,22 @@ function renderPlaceResults(places, latitude, longitude) {
   }
 
   // Transform places for new panel structure
+  // Use OSM leisure/sport tags for reliable type classification
   const transformedPlaces = places.map((place) => {
     const coordinates = getPlaceCoordinates(place);
     const details = getPlaceDetails(place);
     const distance = Math.round(workoutMap.distance([latitude, longitude], coordinates));
     const name = place.tags?.name || details.type;
     
-    // Determine type for filter chips
+    // Determine type from OSM tags (more reliable than name matching)
     let type = 'park';
-    if (name.toLowerCase().includes('gimnasio') || name.toLowerCase().includes('gym')) type = 'gym';
-    else if (name.toLowerCase().includes('pista') || name.toLowerCase().includes('track')) type = 'track';
+    const leisure = place.tags?.leisure;
+    const sport = place.tags?.sport;
+    if (leisure === 'fitness_centre' || leisure === 'gym' || leisure === 'sports_centre') {
+      type = 'gym';
+    } else if (leisure === 'track' || leisure === 'running_track' || leisure === 'athletics_track' || leisure === 'stadium' || leisure === 'pitch' || sport === 'running' || sport === 'athletics') {
+      type = 'track';
+    }
     
     return {
       id: `place-${coordinates[0].toFixed(5)}-${coordinates[1].toFixed(5)}`,
@@ -191,7 +197,8 @@ async function findNearbyExercisePlaces(latitude, longitude) {
   const allPlaces = [];
   const searchQueries = [
     { q: 'parque', type: 'park', values: new Set(['park', 'garden', 'forest', 'nature_reserve', 'recreation_ground', 'dog_park']) },
-    { q: 'gimnasio', type: 'gym', values: new Set(['fitness_centre', 'gym', 'sports_centre']) }
+    { q: 'gimnasio', type: 'gym', values: new Set(['fitness_centre', 'gym', 'sports_centre']) },
+    { q: 'pista', type: 'track', values: new Set(['running_track', 'athletics_track', 'track', 'stadium', 'pitch']) }
   ];
 
   try {
