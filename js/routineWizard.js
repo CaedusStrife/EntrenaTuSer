@@ -187,9 +187,13 @@ class RoutineWizard {
             // Silently prevent advance if validation fails (no alert)
             return;
         }
-        // Capture form data before advancing (only when moving forward from Step 1)
-        if (direction > 0 && this.currentStep === 1) {
-            this.captureStep1Data();
+        // Capture form data before advancing
+        if (direction > 0) {
+            if (this.currentStep === 1) {
+                this.captureStep1Data();
+            } else if (this.currentStep === 2) {
+                this.captureStep2Data();
+            }
         }
         this.goToStep(this.currentStep + direction);
     }
@@ -210,6 +214,26 @@ class RoutineWizard {
         if (frequencyEl) this.routineData.frequency = parseInt(frequencyEl.value, 10) || 3;
     }
 
+    // Capture Step 2 data: selected exercises
+    captureStep2Data() {
+        const selectedListEl = document.getElementById('wizard-selected-exercises');
+        if (!selectedListEl) return;
+
+        const selectedItems = selectedListEl.querySelectorAll('.selected-exercise-item');
+        const exercises = Array.from(selectedItems).map((item, index) => {
+            const id = item.dataset.exerciseId;
+            // Save basic structure; series/reps/rest will be populated from global exercise data on save
+            return { 
+                exerciseId: id, 
+                order: index + 1,
+                series: 3,
+                reps: 10,
+                restSeconds: 60
+            };
+        });
+        this.routineData.exercises = exercises;
+    }
+
     validateCurrentStep() {
         // Simple validation check for Step 1
         if (this.currentStep === 1) {
@@ -222,10 +246,12 @@ class RoutineWizard {
         }
         // Step 2 validation (check for exercises)
         if (this.currentStep === 2) {
-            const selectedCountEl = document.getElementById('selected-count');
-            if (!selectedCountEl) return false;
-            const selectedCount = selectedCountEl.textContent.match(/\d+/);
-            return selectedCount && parseInt(selectedCount[0]) > 0;
+            const selectedListEl = document.getElementById('wizard-selected-exercises');
+            if (!selectedListEl) return false;
+            
+            // Count actual selected items in the list, not just rely on the count display element
+            const selectedItems = selectedListEl.querySelectorAll('.selected-exercise-item');
+            return selectedItems.length > 0;
         }
         // Step 3 validation (final review check)
         if (this.currentStep === 3) {
