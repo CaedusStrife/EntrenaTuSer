@@ -262,7 +262,21 @@ async function askAI(message) {
       return fallbackReply(message);
     }
 
-    // Implementar streaming de SSE
+    // Leer toda la respuesta como texto primero
+    const responseText = await response.text();
+    
+    // Intentar parsear como JSON único (respuesta no-streaming)
+    try {
+      const data = JSON.parse(responseText);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        return text;
+      }
+    } catch {
+      // No es JSON único, intentar SSE
+    }
+
+    // Implementar streaming de SSE (fallback)
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
