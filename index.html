@@ -69,18 +69,22 @@
         <form id="login-form" class="login-form bowls-form" novalidate>
           <div class="form-group bowl" data-type="email">
             <label class="form-label bowl-label" for="login-email">Correo</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="email" id="login-email" name="email" placeholder="tu@email.com" required autocomplete="email">
+            <div class="input-wrapper" aria-describedby="login-email-hint login-email-error">
+              <input class="form-input bowl-input" type="email" id="login-email" name="email" placeholder="tu@email.com" required autocomplete="email" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="login-email-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Formato: tu@email.com</p>
+            <p id="login-email-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="form-group bowl" data-type="password">
             <label class="form-label bowl-label" for="login-password">Contraseña</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="password" id="login-password" name="password" placeholder="••••••••" required minlength="8" autocomplete="current-password">
+            <div class="input-wrapper" aria-describedby="login-password-hint login-password-error">
+              <input class="form-input bowl-input" type="password" id="login-password" name="password" placeholder="••••••••" required minlength="8" autocomplete="current-password" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="login-password-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Mínimo 8 caracteres</p>
+            <p id="login-password-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <p id="login-status" class="form-status" role="status" aria-live="polite"></p>
@@ -110,34 +114,42 @@
         <form id="register-form" class="login-form bowls-form" novalidate>
           <div class="form-group bowl" data-type="text">
             <label class="form-label bowl-label" for="register-name">Nombre completo</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="text" id="register-name" name="fullName" placeholder="Tu nombre completo" maxlength="120" required autocomplete="name">
+            <div class="input-wrapper" aria-describedby="name-hint name-error">
+              <input class="form-input bowl-input" type="text" id="register-name" name="fullName" placeholder="Tu nombre completo" maxlength="120" required autocomplete="name" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="name-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Máx. 120 caracteres</p>
+            <p id="name-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="form-group bowl" data-type="email">
             <label class="form-label bowl-label" for="register-email">Correo</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="email" id="register-email" name="email" placeholder="tu@email.com" maxlength="254" required autocomplete="email">
+            <div class="input-wrapper" aria-describedby="register-email-hint register-email-error">
+              <input class="form-input bowl-input" type="email" id="register-email" name="email" placeholder="tu@email.com" maxlength="254" required autocomplete="email" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="register-email-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Formato: tu@email.com</p>
+            <p id="register-email-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="form-group bowl" data-type="password">
             <label class="form-label bowl-label" for="register-password">Contraseña</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="password" id="register-password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required autocomplete="new-password">
+            <div class="input-wrapper" aria-describedby="register-password-hint register-password-error">
+              <input class="form-input bowl-input" type="password" id="register-password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required autocomplete="new-password" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="register-password-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Mínimo 8 caracteres</p>
+            <p id="register-password-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="form-group bowl" data-type="password">
             <label class="form-label bowl-label" for="register-password-confirmation">Confirmar contraseña</label>
-            <div class="input-wrapper">
-              <input class="form-input bowl-input" type="password" id="register-password-confirmation" name="passwordConfirmation" placeholder="Repite tu contraseña" minlength="8" required autocomplete="new-password">
+            <div class="input-wrapper" aria-describedby="register-password-confirmation-hint register-password-confirmation-error">
+              <input class="form-input bowl-input" type="password" id="register-password-confirmation" name="passwordConfirmation" placeholder="Repite tu contraseña" minlength="8" required autocomplete="new-password" aria-invalid="false">
               <div class="pigment-trail" aria-hidden="true"></div>
             </div>
+            <p id="register-password-confirmation-hint" class="form-hint" style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-xs);">Debe coincidir con la contraseña anterior</p>
+            <p id="register-password-confirmation-error" class="form-error hidden" style="font-size: var(--text-xs); color: var(--error); margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="form-group bowl" data-type="checkbox">
@@ -393,11 +405,11 @@
         <header class="screen-hero">
           <div class="hero-main">
             <div class="hero-title-group">
-              <h1 id="progress-title" class="hero-title">Mi <span>Progreso</span></h1>
+              <h2 id="progress-title" class="hero-title">Mi <span>Progreso</span></h2>
               <p class="hero-subtitle">Tus números, tu evolución. Minutos, rachas y metas en un vistazo.</p>
             </div>
             <div id="progress-avatar-dashboard" class="hero-avatar" aria-label="Avatar del usuario">
-              <img id="progress-avatar-img" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+              <img id="progress-avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23eef2f0'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-size='40' fill='%233d5a4a'%3EU%3C/text%3E%3C/svg%3E" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
               <span id="progress-avatar-initials">U</span>
             </div>
           </div>
@@ -498,7 +510,7 @@
           <div class="accordion" aria-label="Detalles de progreso">
             <details class="accordion-item" open>
               <summary class="accordion-header" aria-expanded="true">
-                <h3><i data-lucide="clock" aria-hidden="true"></i> Historial de entrenamientos</h3>
+                <h2><i data-lucide="clock" aria-hidden="true"></i> Historial de entrenamientos</h2>
                 <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
               </summary>
               <div class="accordion-content" id="progress-history-content">
@@ -529,7 +541,7 @@
 
             <details class="accordion-item">
               <summary class="accordion-header" aria-expanded="false">
-                <h3><i data-lucide="medal" aria-hidden="true"></i> Medallas (<span id="medal-count-badge">0</span>/18)</h3>
+                <h2><i data-lucide="medal" aria-hidden="true"></i> Medallas (<span id="medal-count-badge">0</span>/18)</h2>
                 <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
               </summary>
               <div class="accordion-content">
@@ -546,7 +558,7 @@
 
             <details class="accordion-item">
               <summary class="accordion-header" aria-expanded="false">
-                <h3><i data-lucide="trending-up" aria-hidden="true"></i> Estadísticas totales</h3>
+                <h2><i data-lucide="trending-up" aria-hidden="true"></i> Estadísticas totales</h2>
                 <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
               </summary>
               <div class="accordion-content">
@@ -580,7 +592,7 @@
         <header class="screen-hero">
           <div class="hero-main">
             <div class="hero-title-group">
-              <h1 id="workout-title" class="hero-title">Entrena<span>miento</span></h1>
+              <h2 id="workout-title" class="hero-title">Entrena<span>miento</span></h2>
               <p class="hero-subtitle">Video guía + temporizador. Solo tienes que moverte.</p>
             </div>
             <div class="hero-stats">
@@ -733,7 +745,7 @@
         <header class="screen-hero">
           <div class="hero-main">
             <div class="hero-title-group">
-              <h1 id="map-title" class="hero-title">Mapa y <span>Ubicación</span></h1>
+              <h2 id="map-title" class="hero-title">Mapa y <span>Ubicación</span></h2>
               <p class="hero-subtitle">Parques, gimnasios y pistas a ≤ 3 km. Usa tu ubicación real.</p>
             </div>
             <button type="button" id="locate-button-hero" class="btn btn-primary" aria-label="Usar mi ubicación actual"><i data-lucide="navigation" aria-hidden="true"></i> Mi ubicación</button>
@@ -1023,7 +1035,7 @@
           <section class="profile-hero" aria-labelledby="profile-avatar-heading">
             <div class="profile-avatar-wrapper">
               <div id="profile-avatar" class="profile-avatar-large" role="img" aria-label="Avatar del usuario">
-                <img id="profile-avatar-img" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                <img id="profile-avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23eef2f0'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-size='40' fill='%233d5a4a'%3EU%3C/text%3E%3C/svg%3E" alt="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
                 <span id="profile-avatar-initials">U</span>
               </div>
               <button type="button" class="btn btn-ghost btn-icon" id="edit-profile-trigger" aria-label="Editar avatar">
@@ -1316,15 +1328,15 @@
   </footer>
 
   <!-- Legal Modals (Ebru overlay paper-sheet) -->
-  <div id="terms-modal" class="legal-modal-overlay hidden" aria-labelledby="terms-modal-title" role="dialog" aria-modal="true">
-    <div class="legal-modal-sheet">
-      <header class="legal-modal-header">
+  <div id="terms-modal" class="modal-overlay hidden" aria-labelledby="terms-modal-title" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <header class="modal-header">
         <h3 id="terms-modal-title">Términos y Condiciones</h3>
-        <button class="legal-modal-close" onclick="closeLegalModal('terms-modal')" aria-label="Cerrar">
+        <button class="modal-close" onclick="closeLegalModal('terms-modal')" aria-label="Cerrar">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div class="legal-modal-body">
+      <div class="modal-body">
         <section class="legal-section">
           <h4>1. Aceptación de los Términos</h4>
           <p>Al acceder y utilizar la plataforma "Entrena tu ser", aceptas cumplir y estar sujeto a estos Términos y Condiciones. Si no estás de acuerdo con alguna parte de estos términos, no debes utilizar nuestro servicio.</p>
@@ -1385,15 +1397,15 @@
     </div>
   </div>
 
-  <div id="privacy-modal" class="legal-modal-overlay hidden" aria-labelledby="privacy-modal-title" role="dialog" aria-modal="true">
-    <div class="legal-modal-sheet">
-      <header class="legal-modal-header">
+  <div id="privacy-modal" class="modal-overlay hidden" aria-labelledby="privacy-modal-title" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <header class="modal-header">
         <h3 id="privacy-modal-title">Política de Privacidad</h3>
-        <button class="legal-modal-close" onclick="closeLegalModal('privacy-modal')" aria-label="Cerrar">
+        <button class="modal-close" onclick="closeLegalModal('privacy-modal')" aria-label="Cerrar">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div class="legal-modal-body">
+      <div class="modal-body">
         <section class="legal-section">
           <h4>1. Responsable del Tratamiento</h4>
           <p>El responsable del tratamiento de tus datos personales es "Universidad Tecnológica de Santa Catarina" (en adelante, "la Institución"), con correo de contacto: <a href="mailto:privacy@utsc.edu.mx">privacy@utsc.edu.mx</a></p>
@@ -1483,15 +1495,15 @@
     </div>
   </div>
 
-  <div id="cookies-modal" class="legal-modal-overlay hidden" aria-labelledby="cookies-modal-title" role="dialog" aria-modal="true">
-    <div class="legal-modal-sheet">
-      <header class="legal-modal-header">
+  <div id="cookies-modal" class="modal-overlay hidden" aria-labelledby="cookies-modal-title" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <header class="modal-header">
         <h3 id="cookies-modal-title">Política de Cookies</h3>
-        <button class="legal-modal-close" onclick="closeLegalModal('cookies-modal')" aria-label="Cerrar">
+        <button class="modal-close" onclick="closeLegalModal('cookies-modal')" aria-label="Cerrar">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div class="legal-modal-body">
+      <div class="modal-body">
         <section class="legal-section">
           <h4>¿Qué son las cookies?</h4>
           <p>Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Permiten recordar tus preferencias y mejorar tu experiencia.</p>
@@ -1565,15 +1577,15 @@
     </div>
   </div>
 
-  <div id="contact-modal" class="legal-modal-overlay hidden" aria-labelledby="contact-modal-title" role="dialog" aria-modal="true">
-    <div class="legal-modal-sheet">
-      <header class="legal-modal-header">
+  <div id="contact-modal" class="modal-overlay hidden" aria-labelledby="contact-modal-title" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <header class="modal-header">
         <h3 id="contact-modal-title">Contacto</h3>
-        <button class="legal-modal-close" onclick="closeLegalModal('contact-modal')" aria-label="Cerrar">
+        <button class="modal-close" onclick="closeLegalModal('contact-modal')" aria-label="Cerrar">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div class="legal-modal-body">
+      <div class="modal-body">
         <section class="legal-section">
           <h4>¿Necesitas ayuda?</h4>
           <p>Estamos aquí para ayudarte. Escríbenos y te responderemos lo antes posible.</p>

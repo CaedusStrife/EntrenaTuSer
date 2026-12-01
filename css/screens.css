@@ -249,7 +249,7 @@
    LEGAL MODALS — Ebru Paper-Sheet Overlay
    ========================================================================== */
 
-.legal-modal-overlay {
+.modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(74, 74, 74, 0.5);
@@ -263,7 +263,7 @@
 }
 .legal-modal-overlay.hidden { display: none; }
 
-.legal-modal-sheet {
+.modal-sheet {
   background: var(--paper);
   border-radius: var(--radius-lg);
   max-width: 720px;
@@ -279,7 +279,7 @@
 }
 
 /* Ebru wash background */
-.legal-modal-sheet::before {
+.modal-sheet::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -290,7 +290,7 @@
               radial-gradient(ellipse at 30% 70%, rgba(166, 124, 82, 0.02) 0%, transparent 45%);
 }
 
-.legal-modal-header {
+.modal-header {
   position: relative;
   z-index: 1;
   display: flex;
@@ -308,7 +308,7 @@
   margin: 0;
 }
 
-.legal-modal-close {
+.modal-close {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -328,7 +328,7 @@
 }
 .legal-modal-close svg { width: 20px; height: 20px; }
 
-.legal-modal-body {
+.modal-body {
   position: relative;
   z-index: 1;
   padding: var(--space-xl);
@@ -374,7 +374,7 @@
 .legal-section a:hover { color: var(--pigment-sienna); }
 .legal-section strong { color: var(--ink); }
 
-.legal-last-updated {
+.modal-last-updated {
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--fiber);
@@ -513,7 +513,7 @@
 .modal-body.legal-content .legal-section a:hover { color: var(--pigment-sienna); }
 .modal-body.legal-content .legal-section strong { color: var(--ink); }
 
-.modal-body.legal-content .legal-last-updated {
+.modal-body.legal-content .modal-last-updated {
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--fiber);
@@ -534,62 +534,7 @@
   justify-content: flex-end;
 }
 
-/* ==========================================================================
-   SITE FOOTER ENHANCEMENTS — Ebru Style
-   ========================================================================== */
 
-.site-footer {
-  background: var(--water);
-  border-top: 1px solid var(--fiber);
-  padding: var(--space-xl) var(--space-lg);
-  margin-top: auto;
-}
-.footer-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
-  text-align: center;
-}
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--ink);
-}
-.footer-logo {
-  color: var(--pigment-sage);
-  flex-shrink: 0;
-}
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-}
-.footer-link {
-  color: var(--ink-muted);
-  text-decoration: none;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-}
-.footer-link:hover {
-  color: var(--pigment-sage);
-  background: var(--paper);
-}
-.footer-copyright {
-  font-size: var(--text-xs);
-  color: var(--ink-light);
-  margin: 0;
-}
 
 /* Hide navigation and global footer on login screen (when app-layout is hidden) */
 #app-layout.hidden ~ .main-navigation,
@@ -774,23 +719,6 @@
 .main-navigation::-webkit-scrollbar { display: none; }
 
 /* Legacy support - same as main-navigation */
-.bottom-nav {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-md) var(--space-lg);
-  background: var(--water);
-  border-top: 1px solid var(--fiber);
-  border-bottom: 1px solid var(--fiber);
-  margin-top: auto;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.bottom-nav::-webkit-scrollbar { display: none; }
 
 .nav-item {
   display: flex;
@@ -821,7 +749,7 @@
 
 /* Responsive: smaller padding on very narrow screens */
 @media (max-width: 360px) {
-  .main-navigation, .bottom-nav {
+  .main-navigation {
     padding: var(--space-sm) var(--space-md);
     gap: 4px;
   }
