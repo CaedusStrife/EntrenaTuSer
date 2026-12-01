@@ -8,11 +8,35 @@ import '../css/components.css';
 import '../css/screens.css';
 import '../css/utilities.css';
 
-// Import Lucide icons
-import { createIcons } from 'lucide';
+// Import Lucide icons with fallback handling
+let lucideCreateIcons = null;
+try {
+  const lucideModule = await import('lucide');
+  lucideCreateIcons = lucideModule.createIcons;
+} catch (e) {
+  console.warn('Lucide ES module import failed, will retry on DOM ready:', e);
+}
 
 // Make createIcons globally available for other modules that dynamically add icons
-window.createIcons = createIcons;
+window.createIcons = lucideCreateIcons;
+
+// Global re-initialization function for dynamic content
+window.initLucideIcons = function() {
+  if (typeof lucideCreateIcons === 'function') {
+    try {
+      lucideCreateIcons();
+    } catch (e) {
+      console.error('Error re-initializing Lucide icons:', e);
+    }
+  } else {
+    // Fallback: try to import dynamically
+    import('lucide').then(module => {
+      lucideCreateIcons = module.createIcons;
+      window.createIcons = lucideCreateIcons;
+      try { lucideCreateIcons(); } catch (err) { console.error('Lucide dynamic import failed:', err); }
+    }).catch(err => console.error('Lucide dynamic import failed:', err));
+  }
+};
 
 // Import Chart.js and register globally for modules that expect it (dashboard-chart, progressCharts)
 import Chart from 'chart.js/auto';
@@ -49,7 +73,7 @@ function openLegalModal(modalId) {
   if (modal) {
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    const closeBtn = modal.querySelector('.legal-modal-close');
+    const closeBtn = modal.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
   }
 }
@@ -64,24 +88,46 @@ function closeLegalModal(modalId) {
 
 // Initialize main module when DOM is ready
 function initMain() {
-  // Initialize Lucide icons AFTER DOM load
-  try {
-    createIcons();
-  } catch (e) {
-    console.error("Error initializing Lucide icons:", e);
+  // Initialize Lucide icons AFTER DOM load with retry
+  window.initLucideIcons();
+  
+  // Also set up a MutationObserver to auto-initialize icons on dynamic content
+  if (typeof MutationObserver !== 'undefined') {
+    const observer = new MutationObserver((mutations) => {
+      let hasNewLucideElements = false;
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.hasAttribute && node.hasAttribute('data-lucide')) {
+              hasNewLucideElements = true;
+              break;
+            }
+            if (node.querySelectorAll && node.querySelectorAll('[data-lucide]').length > 0) {
+              hasNewLucideElements = true;
+              break;
+            }
+          }
+        }
+        if (hasNewLucideElements) break;
+      }
+      if (hasNewLucideElements) {
+        window.initLucideIcons();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      document.querySelectorAll('.legal-modal-overlay:not(.hidden)').forEach(modal => {
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(modal => {
         closeLegalModal(modal.id);
       });
     }
   });
 
   // Close on overlay click
-  document.querySelectorAll('.legal-modal-overlay').forEach(overlay => {
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) {
         closeLegalModal(overlay.id);
