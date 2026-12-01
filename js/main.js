@@ -100,6 +100,9 @@ function initMain() {
   // Initialize Lucide icons AFTER DOM load with retry
   window.initLucideIcons();
   
+  // Track processed elements to avoid infinite loop (createIcons replaces <i> with <svg>)
+  const processedElements = new WeakSet();
+  
   // Also set up a MutationObserver to auto-initialize icons on dynamic content
   if (typeof MutationObserver !== 'undefined') {
     const observer = new MutationObserver((mutations) => {
@@ -107,20 +110,26 @@ function initMain() {
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.hasAttribute && node.hasAttribute('data-lucide')) {
-              hasNewLucideElements = true;
-              break;
+            // Check if this node or its children have unprocessed data-lucide elements
+            const candidates = node.hasAttribute?.('data-lucide') ? [node] : [];
+            if (node.querySelectorAll) {
+              node.querySelectorAll('[data-lucide]').forEach(el => candidates.push(el));
             }
-            if (node.querySelectorAll && node.querySelectorAll('[data-lucide]').length > 0) {
-              hasNewLucideElements = true;
-              break;
+            for (const el of candidates) {
+              if (!processedElements.has(el)) {
+                hasNewLucideElements = true;
+                break;
+              }
             }
+            if (hasNewLucideElements) break;
           }
         }
         if (hasNewLucideElements) break;
       }
       if (hasNewLucideElements) {
         window.initLucideIcons();
+        // Mark all current data-lucide elements as processed
+        document.querySelectorAll('[data-lucide]').forEach(el => processedElements.add(el));
       }
     });
     observer.observe(document.body, { childList: true, subtree: true });
