@@ -195,63 +195,83 @@ async function findNearbyExercisePlaces(latitude, longitude) {
   status.textContent = `Buscando lugares para entrenar cerca de ${formatCoordinates(latitude, longitude)}...`;
 
   const allPlaces = [];
-  const searchQueries = [
-    { q: 'parque', type: 'park', values: new Set(['park', 'garden', 'forest', 'nature_reserve', 'recreation_ground', 'dog_park']) },
-    { q: 'gimnasio', type: 'gym', values: new Set(['fitness_centre', 'gym', 'sports_centre']) },
-    { q: 'pista', type: 'track', values: new Set(['running_track', 'athletics_track', 'track', 'stadium', 'pitch']) }
-  ];
-
+  // Search broadly for all POIs in radius, then filter by OSM tags client-side
+  // Photon doesn't support tag filtering, so we search with empty q to get all POIs
   try {
-    for (const query of searchQueries) {
-      const searchParams = new URLSearchParams({
-        q: query.q,
-        lat: String(latitude),
-        lon: String(longitude),
-        limit: '50',
-        radius: String(PLACE_RADIUS_METERS)
-      });
-      const endpoint = `https://photon.komoot.io/api/?${searchParams}`;
+    const searchParams = new URLSearchParams({
+    q: '', // Empty query returns all POIs in radius
+    lat: String(latitude),
+    lon: String(longitude),
+    limit: '100', // Increase limit to catch more POIs
+    radius: String(PLACE_RADIUS_METERS)
+  });
+  const endpoint = `https://photon.komoot.io/api/?${searchParams}`;
 
-      const response = await fetch(endpoint, {
-        method: 'GET',
-        signal: request.signal
-      });
+  const response = await fetch(endpoint, {
+    method: 'GET',
+    signal: request.signal
+  });
 
-      if (!response.ok) continue;
-      const results = await response.json();
+  if (response.ok) {
+    const results = await response.json();
 
-      const places = deduplicatePlaces((results.features || [])
-        .map((feature) => {
-          const coords = feature.geometry?.coordinates;
-          const props = feature.properties || {};
-          if (!Array.isArray(coords) || coords.length < 2) return null;
+    // OSM tag values we care about
+    const PARK_TAGS = new Set(['park', 'garden', 'forest', 'nature_reserve', 'recreation_ground', 'dog_park', 'pitch']);
+    const GYM_TAGS = new Set(['fitness_centre', 'gym', 'sports_centre']);
+    const TRACK_TAGS = new Set(['running_track', 'athletics_track', 'track', 'stadium', 'pitch']);
 
-          const lon = Number(coords[0]);
-          const lat = Number(coords[1]);
-          if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-          if (props.osm_value && !query.values.has(props.osm_value)) return null;
+    const places = deduplicatePlaces((results.features || [])
+      .map((feature) => {
+        const coords = feature.geometry?.coordinates;
+        const props = feature.properties || {};
+        if (!Array.isArray(coords) || coords.length < 2) return null;
 
-          return {
-            tags: {
-              leisure: query.type === 'park' ? 'park' : 'fitness_centre',
-              name: props.name || (query.type === 'park' ? 'Zona verde' : 'Gimnasio'),
-              operator: props.operator,
-              description: props.description
-            },
-            coordinates: [lat, lon]
-          };
-        })
-        .filter(Boolean)
-        .filter((place) => workoutMap.distance([latitude, longitude], place.coordinates) <= PLACE_RADIUS_METERS)
-        .sort((a, b) => {
-          const distanceA = workoutMap.distance([latitude, longitude], a.coordinates);
-          const distanceB = workoutMap.distance([latitude, longitude], b.coordinates);
-          return distanceA - distanceB;
-        })
-        .slice(0, 20));
+        const lon = Number(coords[0]);
+        const lat = Number(coords[1]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
-      allPlaces.push(...places);
-    }
+        const osmValue = props.osm_value;
+        const leisure = props.leisure;
+        const sport = props.sport;
+
+        // Classify by OSM tags (leisure/sport)
+        let placeType = null;
+        let leisureTag = null;
+
+        if (PARK_TAGS.has(osmValue) || PARK_TAGS.has(leisure)) {
+          placeType = 'park';
+          leisureTag = 'park';
+        } else if (GYM_TAGS.has(osmValue) || GYM_TAGS.has(leisure)) {
+          placeType = 'gym';
+          leisureTag = 'fitness_centre';
+        } else if (TRACK_TAGS.has(osmValue) || TRACK_TAGS.has(leisure) || TRACK_TAGS.has(sport)) {
+          placeType = 'track';
+          leisureTag = 'track';
+        } else {
+          return null; // Not a place type we care about
+        }
+
+        return {
+          tags: {
+            leisure: leisureTag,
+            name: props.name || (placeType === 'park' ? 'Zona verde' : placeType === 'gym' ? 'Gimnasio' : 'Pista'),
+            operator: props.operator,
+            description: props.description,
+            sport: sport
+          },
+          coordinates: [lat, lon]
+        };
+      })
+      .filter(Boolean)
+      .filter((place) => workoutMap.distance([latitude, longitude], place.coordinates) <= PLACE_RADIUS_METERS)
+      .sort((a, b) => {
+        const distanceA = workoutMap.distance([latitude, longitude], a.coordinates);
+        const distanceB = workoutMap.distance([latitude, longitude], b.coordinates);
+        return distanceA - distanceB;
+      })
+      .slice(0, 50)); // Increased limit
+
+    allPlaces.push(...places);
 
     // Sort all places by distance
     allPlaces.sort((a, b) => {
@@ -269,6 +289,7 @@ async function findNearbyExercisePlaces(latitude, longitude) {
 
     renderPlaceResults(finalPlaces, latitude, longitude);
     status.textContent = `Se encontraron ${finalPlaces.length} lugares para entrenar cercanos a tu ubicación.`;
+    }
   } catch (error) {
     if (error.name === 'AbortError') return;
     const cached = PARK_CACHE.get(cacheKey);
