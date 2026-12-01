@@ -232,8 +232,82 @@ function cleanReply(reply) {
 }
 
 async function askAI(message) {
-  // Modo local: usar solo respuestas de fallback sin API externa
-  return fallbackReply(message);
+  // Si la clave Gemini no está configurada, usamos el fallback local
+  if (!window.GEMINI_API_KEY) {
+    return fallbackReply(message);
+  }
+
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:streamGenerateContent?key=${window.GEMINI_API_KEY}`;
+  
+  const requestBody = {
+    contents: [
+      {"role": "user", "parts": [{"text": message}]}
+    ],
+    generationConfig: {
+      "temperature": 0.7,
+      "maxOutputTokens": 1024
+    }
+  };
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestBody)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Error de la API Gemini:", errorText);
+      return fallbackReply(message);
+    }
+
+    // Implementar streaming de SSE
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullResponseText = '';
+
+    // Usamos un mecanismo de simulación de stream en la UI para mostrar texto a medida que llega
+    return new Promise((resolve) => {
+      const textStream = []; // Almacena fragmentos de texto para que addMessage los pueda manejar
+      
+      const readStream = async () => {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          
+          buffer += decoder.decode(value, {stream: true});
+          
+          // Procesar eventos SSE
+          const parts = buffer.split('\n\n').filter(p => p.startsWith('data:'));
+          buffer = buffer.substring(buffer.lastIndexOf('\n\n') + 4);
+
+          for (const part of parts) {
+            const jsonStr = part.substring(5).trim();
+            if (jsonStr === '[DONE]') break;
+
+            try {
+              const chunk = JSON.parse(jsonStr);
+              const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) {
+                textStream.push(text);
+              }
+            } catch (e) {
+              // Ignorar líneas mal formadas
+            }
+          }
+        }
+        // Concatenar todos los fragmentos y devolver el resultado completo para que la UI lo muestre
+        resolve(textStream.join(''));
+      };
+      readStream();
+    });
+
+  } catch (error) {
+    console.error("Error en la llamada a Gemini:", error);
+    return fallbackReply(message);
+  }
 }
 
 // Initialize chatbot after DOM is ready
