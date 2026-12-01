@@ -308,28 +308,6 @@ async function askAI(message) {
       }
     }
 
-    // Fallback: intentar formato SSE (data: ...)
-    const sseParts = responseText.split('\n\n').filter(p => p.startsWith('data:'));
-    if (sseParts.length > 0) {
-      let fullText = '';
-      for (const part of sseParts) {
-        const jsonStr = part.substring(5).trim();
-        if (jsonStr === '[DONE]') break;
-        try {
-          const chunk = JSON.parse(jsonStr);
-          const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            fullText += text;
-          }
-        } catch (e) {
-          // Ignorar líneas mal formadas
-        }
-      }
-      if (fullText) {
-        return fullText;
-      }
-    }
-
     // Si todo falla, fallback local
     return fallbackReply(message);
 
