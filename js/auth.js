@@ -547,16 +547,17 @@
       if (!link) return;
 
       const href = link.getAttribute('href');
-      if (href === '#' && link.textContent.includes('términos')) {
+      const text = link.textContent.toLowerCase();
+      if (href === '#' && text.includes('términos')) {
         e.preventDefault();
         openLegalModal('terms');
-      } else if (href === '#' && link.textContent.includes('privacidad')) {
+      } else if (href === '#' && text.includes('privacidad')) {
         e.preventDefault();
         openLegalModal('privacy');
-      } else if (href === '#' && link.textContent.includes('cookies')) {
+      } else if (href === '#' && text.includes('cookies')) {
         e.preventDefault();
         openLegalModal('cookies');
-      } else if (href === '#' && link.textContent.includes('contacto')) {
+      } else if (href === '#' && text.includes('contacto')) {
         e.preventDefault();
         openLegalModal('contact');
       }

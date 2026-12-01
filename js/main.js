@@ -1,6 +1,7 @@
-// Entry point for Vite build
-// Import styles first so Vite includes them in the bundle
-// v7 - Modular CSS: tokens, base, components, screens, utilities
+/* Entry point for Vite build
+ * Import styles first so Vite includes them in the bundle
+ * v7 - Modular CSS: tokens, base, components, screens, utilities
+ */
 import '../css/tokens.css';
 import '../css/base.css';
 import '../css/components.css';
@@ -35,9 +36,6 @@ import './mapPlacesPanel.js';
 import './progressCharts.js';
 import './database-status.js';
 import './registration.js';
-
-// Initialize Lucide icons
-import { createIcons, icons } from 'lucide';
 
 // Legal modals functions
 function openLegalModal(modalId) {
@@ -99,3 +97,7 @@ if (document.readyState === 'loading') {
 } else {
   initMain();
 }
+
+// Make functions global for use in onclick handlers
+window.openLegalModal = openLegalModal;
+window.closeLegalModal = closeLegalModal;
