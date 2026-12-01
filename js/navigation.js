@@ -111,10 +111,15 @@ function switchTab(tabId, btnElement) {
     if (window.renderExercises && window.allExercises) {
       console.log('switchTab: Rendering all exercises (manual navigation)');
       // If a routine is already active (has routineExercises), preserve it
-      const routineIds = window.activeRoutineId
+      const routineIds = window.pendingRoutineExerciseIds || (window.activeRoutineId
         ? window.workoutStateMachine?.routineExercises?.map(re => re.exerciseId)
-        : null;
-      const routineExercises = window.workoutStateMachine?.routineExercises || [];
+        : null);
+      const routineExercises = window.pendingRoutineExercises || (window.workoutStateMachine?.routineExercises || []);
+      
+      // Clean up pending variables
+      window.pendingRoutineExerciseIds = null;
+      window.pendingRoutineExercises = null;
+
       window.renderExercises(window.allExercises, routineIds, routineExercises);
       // Initialize workout state machine
       if (window.workoutStateMachine) {
