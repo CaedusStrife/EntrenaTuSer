@@ -262,58 +262,63 @@ async function askAI(message) {
       return fallbackReply(message);
     }
 
-    // Usar stream reader directamente para manejar tanto JSON único como SSE
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let fullResponseText = '';
+    // Leer toda la respuesta como texto primero (la API devuelve JSON único, no SSE)
+    const responseText = await response.text();
+    
+    // Intentar parsear como JSON único (respuesta no-streaming)
+    try {
+      const data = JSON.parse(responseText);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        return text;
+      }
+    } catch {
+      // No es JSON único, podría ser un array de objetos JSON (streaming)
+    }
 
-    return new Promise((resolve) => {
-      const textStream = [];
-      
-      const readStream = async () => {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          
-          buffer += decoder.decode(value, {stream: true});
-          
-          // Intentar parsear cada chunk como JSON completo primero
-          // La API devuelve objetos JSON completos por chunk (no SSE con "data:")
-          try {
-            const chunk = JSON.parse(buffer.trim());
-            const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (text) {
-              textStream.push(text);
-            }
-            buffer = ''; // Reset buffer after successful parse
-          } catch {
-            // Si no es JSON completo, intentar formato SSE (data: ...)
-            const parts = buffer.split('\n\n').filter(p => p.startsWith('data:'));
-            if (parts.length > 0) {
-              buffer = buffer.substring(buffer.lastIndexOf('\n\n') + 4);
-              for (const part of parts) {
-                const jsonStr = part.substring(5).trim();
-                if (jsonStr === '[DONE]') break;
-                try {
-                  const chunk = JSON.parse(jsonStr);
-                  const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
-                  if (text) {
-                    textStream.push(text);
-                  }
-                } catch (e) {
-                  // Ignorar líneas mal formadas
-                }
-              }
-            }
-            // Si no es ni JSON ni SSE, mantener buffer para siguiente chunk
-          }
+    // Si no es JSON único, intentar parsear como array de objetos JSON (streaming)
+    // La API puede devolver múltiples objetos JSON separados por newlines
+    try {
+      const lines = responseText.trim().split('\n').filter(l => l.trim());
+      let fullText = '';
+      for (const line of lines) {
+        const chunk = JSON.parse(line);
+        const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          fullText += text;
         }
-        // Concatenar todos los fragmentos y devolver el resultado completo
-        resolve(textStream.join(''));
-      };
-      readStream();
-    });
+      }
+      if (fullText) {
+        return fullText;
+      }
+    } catch {
+      // Fallback a parsing SSE si existe
+    }
+
+    // Fallback: intentar formato SSE (data: ...)
+    const sseParts = responseText.split('\n\n').filter(p => p.startsWith('data:'));
+    if (sseParts.length > 0) {
+      let fullText = '';
+      for (const part of sseParts) {
+        const jsonStr = part.substring(5).trim();
+        if (jsonStr === '[DONE]') break;
+        try {
+          const chunk = JSON.parse(jsonStr);
+          const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            fullText += text;
+          }
+        } catch (e) {
+          // Ignorar líneas mal formadas
+        }
+      }
+      if (fullText) {
+        return fullText;
+      }
+    }
+
+    // Si todo falla, fallback local
+    return fallbackReply(message);
 
   } catch (error) {
     console.error("Error en la llamada a Gemini:", error);
