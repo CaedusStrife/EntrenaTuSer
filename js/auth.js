@@ -595,7 +595,7 @@
     initForgotPasswordLink();
     initLegalModal();
     // Initialize lucide icons
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
   }
 
   // Initialize when DOM is ready

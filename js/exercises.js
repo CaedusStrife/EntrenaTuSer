@@ -706,6 +706,9 @@ async function completeSelectedExercise() {
     await loadProgress();
     const completedCount = trainingSession?.completedIds.size || 1;
     showNotification(`Ejercicio completado (${completedCount}/${window.trainingExercises.length}). Sumaste ${result.minutes} minuto(s) y ${result.points} puntos.`, 'success');
+    if (window.showExerciseCompleteModal) {
+      window.showExerciseCompleteModal(exercise.name, completedCount, window.trainingExercises.length, result.minutes || 0, result.points || 0);
+    }
     startTrainingRest();
   } catch (error) {
     showNotification(error.message, 'error');

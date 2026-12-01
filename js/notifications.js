@@ -73,7 +73,7 @@
 
   window.showWorkoutSummary = function (summary) {
     const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay hidden';
+    overlay.className = 'modal-overlay';
     overlay.innerHTML = `
       <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="app-summary-title">
         <header class="modal-header">
@@ -81,7 +81,7 @@
             <span class="app-summary-kicker">ENTRENAMIENTO COMPLETADO</span>
             <h2 id="app-summary-title"></h2>
           </div>
-          <button type="button" class="app-summary-close" aria-label="Cerrar resumen">×</button>
+          <button type="button" class="modal-close app-summary-close" aria-label="Cerrar resumen">×</button>
         </header>
         <p class="app-summary-message">Buen trabajo. Este es el resumen de tu sesión.</p>
         <div class="app-summary-metrics">
@@ -101,12 +101,12 @@
     overlay.querySelector('.summary-minutes').textContent = summary.minutes;
     overlay.querySelector('.summary-points').textContent = summary.points;
 
-    const close = () => overlay.classList.add('hidden');
+    const close = () => overlay.remove();
     overlay.querySelector('.app-summary-close').addEventListener('click', close);
     overlay.querySelector('.app-summary-dismiss').addEventListener('click', close);
     overlay.querySelector('.app-summary-progress').addEventListener('click', () => {
       close();
-      window.switchTab?.('screen-progress', document.querySelector('[onclick*="screen-progress"]'));
+      window.switchTab?.('screen-progress', document.querySelector('.main-navigation .nav-item[data-screen="progress"], .bottom-nav .nav-item[data-screen="progress"]'));
     });
     overlay.addEventListener('click', (event) => {
       if (event.target === overlay) close();
@@ -114,4 +114,35 @@
     document.body.appendChild(overlay);
     overlay.querySelector('.app-summary-dismiss').focus();
   };
-})();
+
+  window.showExerciseCompleteModal = function (exerciseName, completedCount, totalCount, minutes, points) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+      <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="exercise-complete-title">
+        <header class="modal-header">
+          <h2 id="exercise-complete-title">Ejercicio completado</h2>
+        </header>
+        <p class="app-summary-message">Has completado <strong>${exerciseName}</strong>.</p>
+        <div class="app-summary-metrics">
+          <div><strong>${completedCount}/${totalCount}</strong><span>Ejercicios</span></div>
+          <div><strong>${minutes}</strong><span>Minutos</span></div>
+          <div><strong>${points}</strong><span>Puntos</span></div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Cerrar">×</button>
+      </section>
+    `;
+    
+    const close = () => overlay.remove();
+    overlay.querySelector('.modal-close').addEventListener('click', close);
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+    overlay.querySelector('.modal-close').focus();
+    
+    // Auto-close after 5 seconds
+    setTimeout(() => {
+      if (document.body.contains(overlay)) close();
+    }, 5000);
+  };
