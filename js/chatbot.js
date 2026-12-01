@@ -262,37 +262,50 @@ async function askAI(message) {
       return fallbackReply(message);
     }
 
-    // Leer toda la respuesta como texto primero (la API devuelve JSON único, no SSE)
+    // Leer toda la respuesta como texto primero
     const responseText = await response.text();
+    console.log("Gemini raw response:", responseText.substring(0, 500));
     
-    // Intentar parsear como JSON único (respuesta no-streaming)
+    // Intentar parsear como JSON (puede ser objeto único o array)
     try {
-      const data = JSON.parse(responseText);
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) {
-        return text;
-      }
-    } catch {
-      // No es JSON único, podría ser un array de objetos JSON (streaming)
-    }
-
-    // Si no es JSON único, intentar parsear como array de objetos JSON (streaming)
-    // La API puede devolver múltiples objetos JSON separados por newlines
-    try {
-      const lines = responseText.trim().split('\n').filter(l => l.trim());
+      const parsed = JSON.parse(responseText);
+      // La API puede devolver un array [{...}] o un objeto único {...}
+      const items = Array.isArray(parsed) ? parsed : [parsed];
       let fullText = '';
-      for (const line of lines) {
-        const chunk = JSON.parse(line);
-        const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+      for (const data of items) {
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (text) {
           fullText += text;
         }
       }
       if (fullText) {
+        console.log("Gemini extracted text:", fullText);
         return fullText;
       }
-    } catch {
-      // Fallback a parsing SSE si existe
+    } catch (e) {
+      console.warn("No es JSON válido:", e.message);
+    }
+
+    // Fallback: intentar formato SSE (data: ...)
+    const sseParts = responseText.split('\n\n').filter(p => p.startsWith('data:'));
+    if (sseParts.length > 0) {
+      let fullText = '';
+      for (const part of sseParts) {
+        const jsonStr = part.substring(5).trim();
+        if (jsonStr === '[DONE]') break;
+        try {
+          const chunk = JSON.parse(jsonStr);
+          const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            fullText += text;
+          }
+        } catch (e) {
+          // Ignorar líneas mal formadas
+        }
+      }
+      if (fullText) {
+        return fullText;
+      }
     }
 
     // Fallback: intentar formato SSE (data: ...)
