@@ -18,11 +18,11 @@ async function checkDatabaseStatus() {
     const connection = await response.json();
     status.className = 'database-status database-connected';
     status.innerHTML = `<i data-lucide="database" aria-hidden="true"></i><span>SQL Server conectado: ${connection.database}</span>`;
-    if (window.lucide) window.lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
   } catch {
     status.className = 'database-status database-error';
     status.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>API o BD no disponible. Algunas funciones no funcionarán.</span>`;
-    if (window.lucide) window.lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
     
     // Mostrar toast de error
     if (window.showToast) {

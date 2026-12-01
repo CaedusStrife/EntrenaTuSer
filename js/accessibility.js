@@ -145,7 +145,7 @@ function applyAccessibilityPreferences(preferences) {
     const icon = darkmodeBtn.querySelector('i[data-lucide]');
     if (icon) {
       icon.setAttribute('data-lucide', preferences.darkmode ? 'sun' : 'moon');
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if (typeof createIcons !== 'undefined') createIcons();
     }
   }
 
@@ -155,7 +155,7 @@ function applyAccessibilityPreferences(preferences) {
     const icon = grayscaleBtn.querySelector('i[data-lucide]');
     if (icon) {
       icon.setAttribute('data-lucide', preferences.grayscale ? 'circle' : 'circle-slash');
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if (typeof createIcons !== 'undefined') createIcons();
     }
   }
 

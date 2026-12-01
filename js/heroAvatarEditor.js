@@ -243,7 +243,7 @@ class HeroAvatarEditor {
     } finally {
       btn.innerHTML = originalText;
       btn.disabled = false;
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if (typeof createIcons !== 'undefined') createIcons();
     }
   }
 

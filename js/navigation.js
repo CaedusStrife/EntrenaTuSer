@@ -132,7 +132,7 @@ function switchTab(tabId, btnElement) {
   if (tabId === 'screen-profile' && typeof initProfilePage === 'function') initProfilePage();
 
   // Re-initialize lucide icons for new content
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Initialize lucide icons
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 });
 
 // Export to window for global access (used by auth.js)

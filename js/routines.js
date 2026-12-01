@@ -165,7 +165,7 @@ function renderRoutinesList(routines, userId) {
   // Initialize dropdown menus
   initializeRoutineDropdowns();
   
-  if (window.lucide) lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 }
 
 function initializeRoutineDropdowns() {

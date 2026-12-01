@@ -236,7 +236,7 @@ function renderExercisesToList(listEl, exercises, routineExerciseIds = null, rou
   listEl.innerHTML = html;
 
   // Initialize lucide icons for new cards
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 
   // Add click handlers for exercise cards
   listEl.querySelectorAll('.exercise-card').forEach((card) => {

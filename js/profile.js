@@ -363,7 +363,7 @@ async function saveProfile(event) {
   } finally {
     btn.innerHTML = originalText;
     btn.disabled = false;
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
   }
 }
 
@@ -433,7 +433,7 @@ async function changePassword(event) {
   } finally {
     btn.innerHTML = originalText;
     btn.disabled = false;
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
   }
 }
 
@@ -533,7 +533,7 @@ async function executeDeleteAccount() {
   } finally {
     btn.innerHTML = originalText;
     btn.disabled = false;
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof createIcons !== 'undefined') createIcons();
   }
 }
 
@@ -753,7 +753,7 @@ function initProfilePage() {
   }
 
   // Initialize lucide icons
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 }
 
 // Load profile when profile screen is shown (Hoja de Identidad pattern)

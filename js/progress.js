@@ -255,7 +255,7 @@ function renderHistory(history) {
     </article>
   `).join('');
   
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 }
 
 function renderMedals(medals) {
@@ -283,7 +283,7 @@ function renderMedals(medals) {
     </article>
   `).join('');
   
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof createIcons !== 'undefined') createIcons();
 }
 
 function renderTotalStats(summary) {
