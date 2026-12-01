@@ -185,7 +185,27 @@ class RoutineWizard {
             // Silently prevent advance if validation fails (no alert)
             return;
         }
+        // Capture form data before advancing (only when moving forward from Step 1)
+        if (direction > 0 && this.currentStep === 1) {
+            this.captureStep1Data();
+        }
         this.goToStep(this.currentStep + direction);
+    }
+
+    captureStep1Data() {
+        const nameEl = document.getElementById('routine-name');
+        const descEl = document.getElementById('routine-description');
+        const goalEl = document.getElementById('routine-goal');
+        const levelEl = document.getElementById('routine-level');
+        const durationEl = document.getElementById('routine-duration');
+        const frequencyEl = document.getElementById('routine-frequency');
+        
+        if (nameEl) this.routineData.name = nameEl.value.trim();
+        if (descEl) this.routineData.description = descEl.value.trim();
+        if (goalEl) this.routineData.goal = goalEl.value;
+        if (levelEl) this.routineData.level = levelEl.value;
+        if (durationEl) this.routineData.duration = parseInt(durationEl.value, 10) || 30;
+        if (frequencyEl) this.routineData.frequency = parseInt(frequencyEl.value, 10) || 3;
     }
 
     validateCurrentStep() {
