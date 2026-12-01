@@ -111,6 +111,14 @@ function renderRoutinesList(routines, userId) {
 
   container.innerHTML = routines.map(r => `
     <article class="routine-card" data-routine-id="${r.id}" role="listitem">
+      <!-- Ebru/Marmoleado decorative background -->
+      <div class="ebru-drops" aria-hidden="true">
+        <span class="ebru-drop drop-1"></span>
+        <span class="ebru-drop drop-2"></span>
+        <span class="ebru-drop drop-3"></span>
+      </div>
+      <div class="ebru-comb trail-1" aria-hidden="true"></div>
+      <div class="ebru-comb trail-2" aria-hidden="true"></div>
       <header class="routine-card-header">
         <h3 class="routine-card-title">${escapeHtml(r.name)}</h3>
         <div class="routine-card-menu">
