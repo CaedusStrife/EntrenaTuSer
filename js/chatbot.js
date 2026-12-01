@@ -262,29 +262,14 @@ async function askAI(message) {
       return fallbackReply(message);
     }
 
-    // Leer toda la respuesta como texto primero
-    const responseText = await response.text();
-    
-    // Intentar parsear como JSON único (respuesta no-streaming)
-    try {
-      const data = JSON.parse(responseText);
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) {
-        return text;
-      }
-    } catch {
-      // No es JSON único, intentar SSE
-    }
-
-    // Implementar streaming de SSE (fallback)
+    // Usar stream reader directamente para manejar tanto JSON único como SSE
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
     let fullResponseText = '';
 
-    // Usamos un mecanismo de simulación de stream en la UI para mostrar texto a medida que llega
     return new Promise((resolve) => {
-      const textStream = []; // Almacena fragmentos de texto para que addMessage los pueda manejar
+      const textStream = [];
       
       const readStream = async () => {
         while (true) {
@@ -293,26 +278,38 @@ async function askAI(message) {
           
           buffer += decoder.decode(value, {stream: true});
           
-          // Procesar eventos SSE
-          const parts = buffer.split('\n\n').filter(p => p.startsWith('data:'));
-          buffer = buffer.substring(buffer.lastIndexOf('\n\n') + 4);
-
-          for (const part of parts) {
-            const jsonStr = part.substring(5).trim();
-            if (jsonStr === '[DONE]') break;
-
-            try {
-              const chunk = JSON.parse(jsonStr);
-              const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (text) {
-                textStream.push(text);
-              }
-            } catch (e) {
-              // Ignorar líneas mal formadas
+          // Intentar parsear cada chunk como JSON completo primero
+          // La API devuelve objetos JSON completos por chunk (no SSE con "data:")
+          try {
+            const chunk = JSON.parse(buffer.trim());
+            const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              textStream.push(text);
             }
+            buffer = ''; // Reset buffer after successful parse
+          } catch {
+            // Si no es JSON completo, intentar formato SSE (data: ...)
+            const parts = buffer.split('\n\n').filter(p => p.startsWith('data:'));
+            if (parts.length > 0) {
+              buffer = buffer.substring(buffer.lastIndexOf('\n\n') + 4);
+              for (const part of parts) {
+                const jsonStr = part.substring(5).trim();
+                if (jsonStr === '[DONE]') break;
+                try {
+                  const chunk = JSON.parse(jsonStr);
+                  const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
+                  if (text) {
+                    textStream.push(text);
+                  }
+                } catch (e) {
+                  // Ignorar líneas mal formadas
+                }
+              }
+            }
+            // Si no es ni JSON ni SSE, mantener buffer para siguiente chunk
           }
         }
-        // Concatenar todos los fragmentos y devolver el resultado completo para que la UI lo muestre
+        // Concatenar todos los fragmentos y devolver el resultado completo
         resolve(textStream.join(''));
       };
       readStream();
