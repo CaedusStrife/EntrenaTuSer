@@ -73,10 +73,10 @@
 
   window.showWorkoutSummary = function (summary) {
     const overlay = document.createElement('div');
-    overlay.className = 'app-summary-overlay';
+    overlay.className = 'modal-overlay hidden';
     overlay.innerHTML = `
-      <section class="app-summary-sheet" role="dialog" aria-modal="true" aria-labelledby="app-summary-title">
-        <header class="app-summary-header">
+      <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="app-summary-title">
+        <header class="modal-header">
           <div>
             <span class="app-summary-kicker">ENTRENAMIENTO COMPLETADO</span>
             <h2 id="app-summary-title"></h2>
@@ -101,7 +101,7 @@
     overlay.querySelector('.summary-minutes').textContent = summary.minutes;
     overlay.querySelector('.summary-points').textContent = summary.points;
 
-    const close = () => overlay.remove();
+    const close = () => overlay.classList.add('hidden');
     overlay.querySelector('.app-summary-close').addEventListener('click', close);
     overlay.querySelector('.app-summary-dismiss').addEventListener('click', close);
     overlay.querySelector('.app-summary-progress').addEventListener('click', () => {
